@@ -129,7 +129,14 @@
   th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); font-weight:600; padding:6px 8px; border-bottom:1px solid var(--border); }
   td{ padding:7px 8px; border-bottom:1px solid var(--border); vertical-align:middle; }
   tr:last-child td{ border-bottom:none; }
-  .twrap{ overflow-x:auto; }
+  .twrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .twrap table{ width:100%; }
+  /* Editable tables can have more columns than a phone screen fits; give text-bearing
+     columns a real minimum width so their inputs stay readable instead of being squeezed
+     to near-zero by the browser's table auto-layout — the table scrolls horizontally instead. */
+  .mw-name{ min-width:132px; }
+  .mw-note{ min-width:160px; }
+  .mw-sel{ min-width:118px; }
   td.num, th.num{ text-align:right; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums; }
 
   input[type=text], input[type=number], input[type=date], input[type=month], select, textarea{
@@ -179,9 +186,6 @@
   .tlitem p{ margin:3px 0 0; font-size:13px; }
 
   .goalgroup + .goalgroup{ margin-top:16px; }
-  .goalrow{ display:grid; grid-template-columns:1fr 100px 130px 140px 1fr 30px; gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid var(--border); }
-  .goalrow:last-child{ border-bottom:none; }
-  @media (max-width:800px){ .goalrow{ grid-template-columns:1fr; } }
 
   .banner{ display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:var(--radius-s); background:var(--warn-soft); color:var(--warn); font-size:13px; margin-bottom:16px; border:1px solid var(--border); }
   .footer-save{ font-size:12px; color:var(--ink-faint); min-height:16px; }
@@ -848,7 +852,7 @@ function renderPresupuesto(){
         <span class="footer-save"></span>
       </div>
       <div class="twrap"><table>
-        <thead><tr><th></th><th>Categoría</th><th style="width:100px;">Tipo</th><th class="num" style="width:110px;">Monto</th><th style="width:120px;">Fecha límite</th><th style="width:80px;">Pagado</th><th>Nota</th><th style="width:30px;"></th></tr></thead>
+        <thead><tr><th style="width:22px;"></th><th class="mw-name">Categoría</th><th style="width:92px;">Tipo</th><th class="num" style="width:100px;">Monto</th><th style="width:110px;">Fecha límite</th><th style="width:62px;">Pagado</th><th class="mw-note">Nota</th><th style="width:30px;"></th></tr></thead>
         <tbody id="catBody">${rows || '<tr><td colspan="8" class="faint">Sin categorías, agrega una abajo.</td></tr>'}</tbody>
         <tfoot>
           <tr><td></td><td colspan="2"><strong>Fijos</strong></td><td class="num">${fmt(totals.fijos)}</td><td colspan="4"></td></tr>
@@ -939,12 +943,12 @@ function catRow(c,i){
   const typeBadge = c.tipo==='fijo' ? '<span class="pill teal">Fijo</span>' : c.tipo==='credito' ? '<span class="pill accent">Crédito</span>' : '<span class="pill neutral">Variable</span>';
   return `<tr class="catrow" data-id="${c.id||i}">
     <td>${semaforo(catSemaforo(c))}</td>
-    <td><input type="text" class="inline-input catname" value="${escapeHtml(c.nombre)}"></td>
+    <td class="mw-name"><input type="text" class="inline-input catname" value="${escapeHtml(c.nombre)}"></td>
     <td>${typeBadge}</td>
     <td class="num"><input type="number" class="inline-input catmonto rownum" value="${c.monto||0}"></td>
     <td><input type="date" class="inline-input catfecha" value="${c.fecha_limite||''}"></td>
     <td style="text-align:center;"><input type="checkbox" class="catconf" ${c.confirmado?'checked':''}></td>
-    <td><input type="text" class="inline-input catnota" value="${escapeHtml(c.nota||'')}" placeholder="—"></td>
+    <td class="mw-note"><input type="text" class="inline-input catnota" value="${escapeHtml(c.nota||'')}" placeholder="—"></td>
     <td><button class="btn ghost small catdel" title="Eliminar">✕</button></td>
   </tr>`;
 }
@@ -1006,15 +1010,15 @@ function renderRecurringTable(){
   const total=active.reduce((a,r)=>a+(Number(r.monto)||0),0);
   const rows=active.map(r=>`
     <tr data-id="${r.id}">
-      <td>${escapeHtml(r.nombre)}</td>
+      <td class="mw-name">${escapeHtml(r.nombre)}</td>
       <td class="num"><input type="number" class="inline-input recMonto rownum" value="${r.monto}"></td>
       <td><input type="number" class="inline-input recDia" style="width:64px;" min="1" max="31" value="${r.dia_limite}"></td>
-      <td><select class="inline-input recDuracion"><option value="indefinido" ${!r.fecha_fin?'selected':''}>Indefinido</option><option value="fecha" ${r.fecha_fin?'selected':''}>Hasta un mes…</option></select></td>
-      <td><input type="month" class="inline-input recFechaFin" value="${r.fecha_fin||''}" style="${r.fecha_fin?'':'display:none;'}"></td>
+      <td class="mw-sel"><select class="inline-input recDuracion"><option value="indefinido" ${!r.fecha_fin?'selected':''}>Indefinido</option><option value="fecha" ${r.fecha_fin?'selected':''}>Hasta un mes…</option></select></td>
+      <td style="min-width:110px;"><input type="month" class="inline-input recFechaFin" value="${r.fecha_fin||''}" style="${r.fecha_fin?'':'display:none;'}"></td>
       <td><button class="btn ghost small recDel">✕</button></td>
     </tr>`).join('') || '<tr><td colspan="6" class="faint">Sin gastos fijos recurrentes.</td></tr>';
   return `<div class="twrap"><table>
-    <thead><tr><th>Nombre</th><th class="num">Monto</th><th>Día límite</th><th>Duración</th><th>Hasta</th><th></th></tr></thead>
+    <thead><tr><th class="mw-name">Nombre</th><th class="num">Monto</th><th>Día límite</th><th class="mw-sel">Duración</th><th style="min-width:110px;">Hasta</th><th></th></tr></thead>
     <tbody>${rows}</tbody>
     <tfoot><tr><td><strong>Total mensual</strong></td><td class="num" style="font-weight:700;">${fmt(total)}</td><td colspan="4"></td></tr></tfoot>
   </table></div>`;
@@ -1348,15 +1352,19 @@ function renderMetas(){
   const groups=ord.map(id=>{
     const goals=activeGoals.filter(g=>g.area===id).sort((a,b)=>(a.orden||0)-(b.orden||0));
     const rows=goals.map(g=>`
-      <div class="goalrow" data-id="${g.id}">
-        <input type="text" class="inline-input goalTitulo" value="${escapeHtml(g.titulo)}">
-        <select class="goalPrioridad">${PRIORIDADES.map(p=>`<option value="${p}" ${p===(g.prioridad||'media')?'selected':''}>${p}</option>`).join('')}</select>
-        <select class="goalEstado">${ESTADOS.map(e=>`<option value="${e.v}" ${e.v===g.estado?'selected':''}>${e.label}</option>`).join('')}</select>
-        <input type="date" class="inline-input goalFecha" value="${g.fecha_objetivo||''}">
-        <input type="text" class="inline-input goalNotas" value="${escapeHtml(g.notas||'')}" placeholder="Notas / plan de acción">
-        <button class="btn ghost small goalDel">✕</button>
-      </div>`).join('') || '<div class="faint" style="padding:6px 0;">Sin metas activas.</div>';
-    return `<div class="goalgroup"><h3>${escapeHtml(areaLabel(id))}</h3>${rows}
+      <tr class="goalrow" data-id="${g.id}">
+        <td class="mw-name"><input type="text" class="inline-input goalTitulo" value="${escapeHtml(g.titulo)}"></td>
+        <td class="mw-sel"><select class="goalPrioridad">${PRIORIDADES.map(p=>`<option value="${p}" ${p===(g.prioridad||'media')?'selected':''}>${p}</option>`).join('')}</select></td>
+        <td class="mw-sel"><select class="goalEstado">${ESTADOS.map(e=>`<option value="${e.v}" ${e.v===g.estado?'selected':''}>${e.label}</option>`).join('')}</select></td>
+        <td style="min-width:112px;"><input type="date" class="inline-input goalFecha" value="${g.fecha_objetivo||''}"></td>
+        <td class="mw-note"><input type="text" class="inline-input goalNotas" value="${escapeHtml(g.notas||'')}" placeholder="Notas / plan de acción"></td>
+        <td><button class="btn ghost small goalDel">✕</button></td>
+      </tr>`).join('') || '<tr><td colspan="6" class="faint" style="padding:6px 0;">Sin metas activas.</td></tr>';
+    return `<div class="goalgroup"><h3>${escapeHtml(areaLabel(id))}</h3>
+      <div class="twrap"><table>
+        <thead><tr><th class="mw-name">Meta</th><th class="mw-sel">Prioridad</th><th class="mw-sel">Estado</th><th style="min-width:112px;">Fecha objetivo</th><th class="mw-note">Notas / plan de acción</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
       <div class="row" style="margin-top:8px; gap:8px;">
         <input type="text" class="inline-input newGoalTitle" data-area="${id}" placeholder="Nueva meta para ${escapeHtml(areaLabel(id))}..." style="border:1px solid var(--border);">
         <button class="btn small addGoalBtn" data-area="${id}">+ Agregar</button>
@@ -1421,14 +1429,14 @@ function renderDeseos(){
   function tableFor(list, cat){
     const rows=list.map(w=>`
       <tr data-id="${w.id}">
-        <td><input type="text" class="inline-input wName" value="${escapeHtml(w.nombre)}"></td>
-        <td class="num"><input type="number" class="inline-input wCosto rownum" value="${w.costo!=null?w.costo:''}" placeholder="—"></td>
-        <td><select class="wPrioridad">${PRIORIDADES.map(p=>`<option value="${p}" ${p===w.prioridad?'selected':''}>${p}</option>`).join('')}</select></td>
-        <td><select class="wEstatus">${estatusOptions(cat).map(s=>`<option value="${s}" ${s===w.estatus?'selected':''}>${s.replace('_',' ')}</option>`).join('')}</select></td>
-        <td><input type="text" class="inline-input wNotas" value="${escapeHtml(w.notas||'')}"></td>
+        <td class="mw-name"><input type="text" class="inline-input wName" value="${escapeHtml(w.nombre)}"></td>
+        <td class="num" style="width:96px;"><input type="number" class="inline-input wCosto rownum" value="${w.costo!=null?w.costo:''}" placeholder="—"></td>
+        <td class="mw-sel"><select class="wPrioridad">${PRIORIDADES.map(p=>`<option value="${p}" ${p===w.prioridad?'selected':''}>${p}</option>`).join('')}</select></td>
+        <td class="mw-sel"><select class="wEstatus">${estatusOptions(cat).map(s=>`<option value="${s}" ${s===w.estatus?'selected':''}>${s.replace('_',' ')}</option>`).join('')}</select></td>
+        <td class="mw-note"><input type="text" class="inline-input wNotas" value="${escapeHtml(w.notas||'')}"></td>
         <td><button class="btn ghost small wDel">✕</button></td>
       </tr>`).join('') || `<tr><td colspan="6" class="faint">Sin elementos.</td></tr>`;
-    return `<div class="twrap"><table><thead><tr><th>Nombre</th><th class="num">Costo</th><th>Prioridad</th><th>Estatus</th><th>Notas</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div class="twrap"><table><thead><tr><th class="mw-name">Nombre</th><th class="num" style="width:96px;">Costo</th><th class="mw-sel">Prioridad</th><th class="mw-sel">Estatus</th><th class="mw-note">Notas</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
   const byYear={};
