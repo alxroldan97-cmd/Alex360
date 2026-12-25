@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alex360-v1';
+const CACHE_NAME = 'alex360-app-shell-v1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -16,9 +16,13 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
+  // Cache Storage is shared per domain (not per app/folder), so if you have another
+  // installed app under this same github.io username, its cache lives here too.
+  // Only ever touch caches created by this app (the 'alex360-' prefix) — never delete
+  // a cache name we don't recognize, so a sibling app's offline data is never affected.
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k.startsWith('alex360-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
     )
   );
   self.clients.claim();

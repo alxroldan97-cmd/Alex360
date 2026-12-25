@@ -148,7 +148,8 @@
   textarea{ resize:vertical; min-height:52px; }
   .inline-input{ border:1px solid transparent; background:transparent; padding:4px 6px; }
   .inline-input:hover{ border-color:var(--border); }
-  .rownum{ width:100px; }
+  /* higher specificity than the generic `input[type=number]{width:100%}` rule above, so fixed-width number cells actually get their px width instead of being squeezed to the table cell's share */
+  input.rownum{ width:122px; }
 
   .btn{ appearance:none; border:1px solid var(--border); background:var(--surface); color:var(--ink); padding:7px 13px; border-radius:var(--radius-s); font-size:13px; font-weight:500; cursor:pointer; }
   .btn:hover{ background:var(--surface-2); }
@@ -217,6 +218,65 @@
   .agenda-item .nm{ flex:1; font-size:13px; }
   .agenda-item .dt{ font-size:12px; color:var(--ink-muted); }
 
+  /* ================= DREAM 2027 — hero, pilares, roadmap ================= */
+  .hero2027{ border-radius:var(--radius-l); padding:26px 22px 22px; margin-bottom:20px; background:linear-gradient(160deg,#17171a,#2a2a1f 140%); color:#F4F0E6; }
+  .hero2027 .q{ font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:#D9B766; font-weight:700; }
+  .hero2027 h1{ font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:clamp(28px,7vw,38px); line-height:1.08; margin:8px 0 10px; color:#FBF8F0; }
+  .hero2027 .sub{ font-size:14px; color:#CFCBBC; max-width:46ch; line-height:1.5; }
+  .hero2027 .countdown{ display:flex; align-items:center; gap:12px; margin-top:16px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:10px 16px; }
+  .hero2027 .countdown .num{ font-size:18px; font-weight:700; color:#D9B766; white-space:nowrap; }
+  .hero2027 .countdown .txt{ font-size:13px; color:#E7E4D8; }
+
+  .pilartiles{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 18px; }
+  @media (max-width:520px){ .pilartiles{ grid-template-columns:1fr 1fr; } }
+  .pilartile{ border-radius:var(--radius-m); padding:16px; min-height:112px; }
+  .pilartile .ic{ font-size:20px; }
+  .pilartile .pct{ float:right; font-family:'IBM Plex Mono',monospace; font-size:12.5px; font-weight:700; background:rgba(255,255,255,.55); border-radius:999px; padding:3px 9px; }
+  .pilartile h4{ margin:8px 0 4px; font-family:'Fraunces',Georgia,serif; font-size:19px; }
+  .pilartile p{ margin:0; font-size:12.5px; line-height:1.4; opacity:.82; }
+
+  .snapshot-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:6px 0 14px; }
+  @media (max-width:520px){ .snapshot-row{ grid-template-columns:1fr 1fr; } }
+  .snapshot-row .kpi{ align-items:center; text-align:center; }
+
+  .hito-card{ border-left:3px solid var(--accent); background:var(--surface); border:1px solid var(--border); border-left-width:3px; border-radius:var(--radius-m); padding:14px 16px; margin-bottom:18px; }
+  .hito-card .tag{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); font-weight:700; }
+  .hito-card h4{ margin:4px 0 4px; font-size:16px; }
+  .hito-card p{ margin:0; font-size:13px; color:var(--ink-muted); }
+
+  .roadmap{ position:relative; margin:10px 0 20px; padding-left:22px; }
+  .roadmap:before{ content:''; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:var(--border); }
+  .rq{ position:relative; margin-bottom:18px; }
+  .rq:last-child{ margin-bottom:0; }
+  .rq .dot{ position:absolute; left:-22px; top:2px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--accent); }
+  .rq .qlabel{ font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink); }
+  .rq .box{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-m); padding:12px 14px; margin-top:4px; }
+  .rq .box h4{ margin:0 0 4px; font-size:14.5px; }
+  .rq .box p{ margin:0; font-size:12.5px; color:var(--ink-muted); line-height:1.4; }
+
+  .checkrow{ display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); font-size:13.5px; }
+  .checkrow:last-child{ border-bottom:none; }
+  .checkrow input[type=checkbox]{ margin-top:2px; flex-shrink:0; }
+  .checkrow label.done{ text-decoration:line-through; color:var(--ink-faint); }
+
+  .pilarcard{ border-radius:var(--radius-l); overflow:hidden; border:1px solid var(--border); margin-bottom:18px; background:var(--surface); }
+  .pilarcard .phead{ padding:16px 18px; color:#fff; }
+  .pilarcard .phead .ptag{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; opacity:.85; }
+  .pilarcard .phead h3{ margin:4px 0 6px; font-family:'Fraunces',Georgia,serif; font-size:21px; color:#fff; }
+  .pilarcard .phead p{ margin:0; font-size:13px; opacity:.9; max-width:60ch; }
+  .pilarcard .pbody{ padding:6px 18px 16px; }
+  .goalcard2{ padding:12px 0; border-bottom:1px solid var(--border); }
+  .goalcard2:last-of-type{ border-bottom:none; }
+  .goalcard2 .toprow{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .goalcard2 .toprow select.goalEstado{ width:auto; flex:0 0 auto; max-width:46%; }
+  .goalcard2 input.goalTitulo2{ font-size:14.5px; font-weight:600; border:none; background:none; padding:0; flex:1 1 0%; width:auto; min-width:0; }
+  .goalcard2 .metarow{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; align-items:center; }
+  .goalcard2 .goalNotas2{ width:100%; margin-top:8px; border:1px solid var(--border); border-radius:var(--radius-s); padding:7px 9px; font-size:13px; background:var(--surface-2); resize:vertical; min-height:36px; font-family:inherit; }
+  .pillstate{ font-size:11px; padding:3px 9px; border-radius:999px; font-weight:600; white-space:nowrap; }
+  .pillstate.lograda{ background:var(--good-soft,#dff0e2); color:var(--good,#2e7d3b); }
+  .pillstate.en_progreso{ background:var(--warn-soft,#fbead0); color:var(--warn,#9a6a1d); }
+  .pillstate.no_iniciada{ background:var(--neutral-soft); color:var(--ink-muted); }
+
   /* Mobile / installed-app polish */
   @media (max-width: 640px){
     input[type=text], input[type=number], input[type=date], input[type=month], select, textarea{
@@ -262,7 +322,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-window.__ALEX360_SEED__ = {"profile": {"main": {"ingreso_libre_quincenal": 28000, "moneda": "MXN", "nota": "Ingreso libre: $28,000 quincenales ($56,000 al mes). Volvió a trabajar el 20 de julio de 2026; antes de esa fecha no hubo ingreso salarial en el año.", "reinicio_laboral": "2026-07-20", "sueldo_bruto_mensual": 76100, "sueldo_libre_mensual": 56000}}, "credit_plan": {"schedule": {"nota": "Meta combinada mensual de pago BBVA + Invex. Conforme se liquiden los créditos, el monto objetivo baja; el gasto fijo total del presupuesto debe bajar con él.", "periodos": [{"etiqueta": "Ago – Oct 2026", "logrado": false, "monto": 6400}, {"etiqueta": "Nov 2026 – Feb 2027", "logrado": false, "monto": 5000}, {"etiqueta": "Mar – Jun 2027", "logrado": false, "monto": 2400}, {"etiqueta": "Jul – Nov 2027", "logrado": false, "monto": 819}]}}, "credit_purchases": {}, "recurring_fixed": {"rf_gym": {"activo": true, "dia_limite": 1, "fecha_fin": null, "fecha_inicio": "2026-09", "monto": 500, "nombre": "Gym"}, "rf_mba": {"activo": true, "dia_limite": 5, "fecha_fin": null, "fecha_inicio": "2026-09", "monto": 4000, "nombre": "MBA (Didi)"}, "rf_mercadopago": {"activo": true, "dia_limite": 11, "fecha_fin": null, "fecha_inicio": "2026-09", "monto": 1000, "nombre": "Mercado Pago"}, "rf_renta": {"activo": true, "dia_limite": 1, "fecha_fin": null, "fecha_inicio": "2026-09", "monto": 7600, "nombre": "Renta"}, "rf_servicios": {"activo": true, "dia_limite": 5, "fecha_fin": null, "fecha_inicio": "2026-09", "monto": 1000, "nombre": "Servicios"}, "rf_telcel": {"activo": true, "dia_limite": 11, "fecha_fin": null, "fecha_inicio": "2026-09", "monto": 350, "nombre": "Telcel"}}, "life_areas": {"amigos": {"calificacion_actual": null, "color": "#8B9691", "nombre": "Amigos"}, "familia": {"calificacion_actual": null, "color": "#3E7A52", "nombre": "Familia"}, "finanzas": {"calificacion_actual": null, "color": "#B14A3D", "nombre": "Finanzas"}, "relacion": {"calificacion_actual": null, "color": "#AD7A2C", "nombre": "Relación"}, "trabajo": {"calificacion_actual": null, "color": "#B8863B", "nombre": "Trabajo"}, "yo": {"calificacion_actual": "Satisfecho", "color": "#2E6E68", "nombre": "Yo"}}, "checkins": {"ck1": {"aproximada": true, "area": "yo", "calificacion": null, "comentario": "Cuerpo post cirugía, sonrisa. Aceptando mi nuevo cuerpo.", "fecha": "2025-01-01"}, "ck2": {"aproximada": false, "area": "yo", "calificacion": null, "comentario": "Buscando alineadores para mis dientes, seguir la dieta, nueva app desarrollada. Buscaré bajar 5kg y disminuir grasa. Sigo en terapia.", "fecha": "2026-09-05"}, "ck3": {"aproximada": true, "area": "relacion", "calificacion": null, "comentario": "Estable pero no vivimos en la misma ciudad.", "fecha": "2025-01-01"}, "ck4": {"aproximada": true, "area": "familia", "calificacion": null, "comentario": "Meta: comprar un depa para mamá. Mamá lejos, mi hermano batallando. Mamá no quiere tomar terapia, mi hermano no quiere atención psiquiátrica.", "fecha": "2025-01-01"}, "ck5": {"aproximada": false, "area": "familia", "calificacion": null, "comentario": "Nueva casa más cerca de la ciudad para mi mamá y mi hermano; recién amueblaron y les ayudé con la base de la TV y su sillón. La veo más seguido.", "fecha": "2026-09-05"}, "ck6": {"aproximada": true, "area": "trabajo", "calificacion": null, "comentario": "A gusto con mi trabajo, pero busco mayores retos e income. Estrés en el trabajo.", "fecha": "2025-01-01"}, "ck7": {"aproximada": false, "area": "trabajo", "calificacion": null, "comentario": "Recién contratado en una empresa que me está gustando: home office lunes y viernes, mismas prestaciones que WM y menos estrés.", "fecha": "2026-09-05"}, "ck8": {"aproximada": false, "area": "amigos", "calificacion": null, "comentario": "Okay con Saltillo, pero no tengo amigos en CDMX.", "fecha": "2026-09-05"}, "ck9": {"aproximada": false, "area": "finanzas", "calificacion": null, "comentario": "No quiero depender de una empresa económicamente.", "fecha": "2026-09-05"}}, "goals": {"g1": {"area": "yo", "estado": "lograda", "fecha_objetivo": null, "notas": "", "orden": 0, "prioridad": "media", "titulo": "Continuar en el gym", "fecha_logro": null}, "g10": {"area": "trabajo", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 0, "prioridad": "media", "titulo": "Mejorar manejo del estrés, hablar con datos e inteligencia, ser auténtico", "fecha_logro": null}, "g11": {"area": "trabajo", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 1, "prioridad": "media", "titulo": "Buscar puesto de gerencia", "fecha_logro": null}, "g12": {"area": "amigos", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 0, "prioridad": "media", "titulo": "Buscar 2 nuevos amigos en círculos confiables", "fecha_logro": null}, "g13": {"area": "finanzas", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 0, "prioridad": "media", "titulo": "Seguir el plan de gastos y ahorro", "fecha_logro": null}, "g14": {"area": "finanzas", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 1, "prioridad": "media", "titulo": "Iniciar el negocio de tortillas", "fecha_logro": null}, "g15": {"area": "finanzas", "estado": "en_progreso", "fecha_logro": null, "fecha_objetivo": "2027-03-31", "notas": "Completar el fondo de emergencia (meta $300,000).", "orden": 2, "prioridad": "alta", "titulo": "Q1 2027 — Fondo de emergencia"}, "g16": {"area": "finanzas", "estado": "no_iniciada", "fecha_logro": null, "fecha_objetivo": "2027-12-31", "notas": "Ahorro estimado para el resto del año (meta $200,000).", "orden": 3, "prioridad": "media", "titulo": "Q2–Q4 2027 — Ahorro estimado"}, "g17": {"area": "finanzas", "estado": "no_iniciada", "fecha_logro": null, "fecha_objetivo": "2027-05-31", "notas": "Reparto de utilidades (meta $100,000).", "orden": 4, "prioridad": "media", "titulo": "PTU 2026"}, "g18": {"area": "finanzas", "estado": "no_iniciada", "fecha_logro": null, "fecha_objetivo": "2026-12-20", "notas": "Prestaciones de fin de año 2026/2027 (meta $100,000).", "orden": 5, "prioridad": "media", "titulo": "Aguinaldo + fondo de ahorro"}, "g19": {"area": "finanzas", "estado": "no_iniciada", "fecha_logro": null, "fecha_objetivo": null, "notas": "Meta adicional del plan de ahorro 2027.", "orden": 6, "prioridad": "baja", "titulo": "Bono — Vuelo a España"}, "g2": {"area": "yo", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 1, "prioridad": "media", "titulo": "Ir a clases de baile", "fecha_logro": null}, "g3": {"area": "yo", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 2, "prioridad": "alta", "titulo": "Continuar natación", "fecha_logro": null}, "g4": {"area": "yo", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 3, "prioridad": "alta", "titulo": "Seguir la dieta", "fecha_logro": null}, "g5": {"area": "yo", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 4, "prioridad": "alta", "titulo": "Mejorar sonrisa (dentista)", "fecha_logro": null}, "g6": {"area": "yo", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 5, "prioridad": "media", "titulo": "Continuar en terapia (psicólogo)", "fecha_logro": null}, "g7": {"area": "yo", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 6, "prioridad": "media", "titulo": "Visita mensual a un restaurante de mi lista", "fecha_logro": null}, "g8": {"area": "relacion", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 0, "prioridad": "media", "titulo": "Trabajarlo en terapia de pareja", "fecha_logro": null}, "g9": {"area": "familia", "estado": "en_progreso", "fecha_objetivo": null, "notas": "", "orden": 0, "prioridad": "media", "titulo": "Trabajarlo en terapia (relación familiar)", "fecha_logro": null}}, "savings_goals": {"fondo_ahorro_empresa": {"nombre": "Fondo de ahorro (prestación empresa)", "multiplicador": 2, "quincenas": [{"aporte": 1900, "fecha": "2026-07-31"}, {"aporte": 1900, "fecha": "2026-08-15"}, {"aporte": 1900, "fecha": "2026-08-31"}, {"aporte": 1900, "fecha": "2026-09-15"}, {"aporte": 1900, "fecha": "2026-09-30"}, {"aporte": 1900, "fecha": "2026-10-15"}, {"aporte": 1900, "fecha": "2026-10-31"}, {"aporte": 1900, "fecha": "2026-11-15"}, {"aporte": 1900, "fecha": "2026-11-30"}, {"aporte": 1900, "fecha": "2026-12-15"}, {"aporte": 1900, "fecha": "2026-12-31"}]}, "fondo_emergencia": {"aporte_mensual_objetivo": 25000, "historial": [{"fecha": "2026-09-05", "monto": 70000, "nota": "Saldo acumulado a la fecha", "tipo": "saldo_inicial"}, {"fecha": "2026-12-15", "monto": 25000, "nota": "Aguinaldo + fondo de ahorro proporcional 2026 (estimado)", "tipo": "proyectado"}], "meta": 300000, "meta_fecha": "2027-03-31", "nombre": "Fondo de emergencia"}, "plan_2027": {"checkpoints": [], "fecha_fin": "2027-12-31", "fecha_inicio": "2027-05-01", "historial": [], "nombre": "Plan de ahorro anual 2027", "nota": "Cifras estimadas; ajústalas conforme se confirmen. El semáforo lo calificas tú según qué tan encarrilado vas.", "total_estimado": 400000}}, "wishlist": {"w1": {"categoria": "material", "costo": 1000, "estatus": "cubierto_presupuesto", "nombre": "Ropa (1 prenda al mes)", "notas": "Cubierto con el presupuesto mensual", "prioridad": "media", "fecha_logro": null}, "w10": {"categoria": "viaje", "costo": null, "estatus": "pendiente", "nombre": "Puerto Vallarta (visitar a mamá)", "notas": "", "prioridad": "alta", "fecha_logro": null}, "w11": {"categoria": "viaje", "costo": null, "estatus": "pendiente", "nombre": "Oaxaca: Zipolite", "notas": "", "prioridad": "media", "fecha_logro": null}, "w2": {"categoria": "material", "costo": 1000, "estatus": "pendiente", "nombre": "Termo de café", "notas": "Gasto único", "prioridad": "baja", "fecha_logro": null}, "w3": {"categoria": "material", "costo": 12000, "estatus": "pendiente", "nombre": "Tecnología (iPad mini)", "notas": "Para leer y comprar solo ebooks; también sirve para mi negocio", "prioridad": "media", "fecha_logro": null}, "w4": {"categoria": "material", "costo": 5000, "estatus": "pendiente", "nombre": "Dije para collar", "notas": "", "prioridad": "baja", "fecha_logro": null}, "w5": {"categoria": "material", "costo": 5000, "estatus": "pendiente", "nombre": "Correas para reloj", "notas": "", "prioridad": "baja", "fecha_logro": null}, "w6": {"categoria": "material", "costo": 10000, "estatus": "pendiente", "nombre": "Esclava de oro", "notas": "", "prioridad": "baja", "fecha_logro": null}, "w7": {"categoria": "viaje", "costo": null, "estatus": "pendiente", "nombre": "Guatemala: Volcán, Tikal, Lago Atitlán", "notas": "", "prioridad": "media", "fecha_logro": null}, "w8": {"categoria": "viaje", "costo": null, "estatus": "pendiente", "nombre": "Chiapas: Palenque, San Cristóbal, cascadas de Agua Azul, Cañón del Sumidero", "notas": "", "prioridad": "media", "fecha_logro": null}, "w9": {"categoria": "viaje", "costo": null, "estatus": "pendiente", "nombre": "Huasteca Potosina", "notas": "", "prioridad": "media", "fecha_logro": null}}, "budget_months": {"2026-10": {"anio": 2026, "categorias": [{"confirmado": false, "fecha_limite": "2026-10-01", "id": "c1", "monto": 7600, "nombre": "Renta", "nota": "", "recurring_id": "rf_renta", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-10-05", "id": "c2", "monto": 4000, "nombre": "MBA (Didi)", "nota": "", "recurring_id": "rf_mba", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-10-05", "id": "c3", "monto": 1000, "nombre": "Servicios", "nota": "", "recurring_id": "rf_servicios", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-10-01", "id": "c4", "monto": 500, "nombre": "Gym", "nota": "", "recurring_id": "rf_gym", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-10-11", "id": "c5", "monto": 350, "nombre": "Telcel", "nota": "", "recurring_id": "rf_telcel", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-10-11", "id": "c6", "monto": 1000, "nombre": "Mercado Pago", "nota": "Pago estimado 11/10", "recurring_id": "rf_mercadopago", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-10-10", "id": "c7", "monto": 4000, "nombre": "BBVA", "nota": "Cuota 3/10. Escenario alterno si no se liquida el revolvente: $8,100", "tipo": "credito"}, {"confirmado": false, "fecha_limite": "2026-10-25", "id": "c8", "monto": 2000, "nombre": "Invex", "nota": "", "tipo": "credito"}, {"confirmado": false, "fecha_limite": null, "id": "c9", "monto": 0, "nombre": "Súper / despensa", "nota": "", "tipo": "variable"}, {"confirmado": false, "fecha_limite": null, "id": "c10", "monto": 0, "nombre": "Salud", "nota": "", "tipo": "variable"}, {"confirmado": false, "fecha_limite": null, "id": "c11", "monto": 0, "nombre": "Transporte / gasolina", "nota": "", "tipo": "variable"}, {"confirmado": false, "fecha_limite": null, "id": "c12", "monto": 0, "nombre": "Otros variables", "nota": "", "tipo": "variable"}], "estado": "estimado", "mes_nombre": "Octubre", "mes_num": 10}, "2027-01": {"anio": 2027, "categorias": [{"confirmado": false, "id": "ok9qx4kq", "monto": 7600, "nombre": "Renta", "nota": "", "tipo": "fijo"}, {"confirmado": false, "id": "qiaqi9cy", "monto": 4000, "nombre": "MBA (Didi)", "nota": "", "tipo": "fijo"}, {"confirmado": false, "id": "69a6xgpd", "monto": 1000, "nombre": "Servicios", "nota": "", "tipo": "fijo"}, {"confirmado": false, "id": "3521e29e", "monto": 500, "nombre": "Gym", "nota": "", "tipo": "fijo"}, {"confirmado": false, "id": "9atcksa0", "monto": 350, "nombre": "Telcel", "nota": "", "tipo": "fijo"}, {"confirmado": false, "id": "jwf58me6", "monto": 1000, "nombre": "Mercado Pago", "nota": "Pago estimado 11/10", "tipo": "fijo"}, {"confirmado": false, "id": "gnkqyh25", "monto": 3000, "nombre": "BBVA", "nota": "Cuota 3/9", "tipo": "credito"}, {"confirmado": false, "id": "s4paisgy", "monto": 2000, "nombre": "Invex", "nota": "", "tipo": "credito"}, {"confirmado": false, "id": "376vu4h0", "monto": 0, "nombre": "Súper / despensa", "nota": "", "tipo": "variable"}, {"confirmado": false, "id": "qj4an0b9", "monto": 0, "nombre": "Salud", "nota": "", "tipo": "variable"}, {"confirmado": false, "id": "p15yy7qc", "monto": 0, "nombre": "Transporte / gasolina", "nota": "", "tipo": "variable"}, {"confirmado": false, "id": "fmji6fqi", "monto": 0, "nombre": "Otros variables", "nota": "", "tipo": "variable"}], "estado": "estimado", "mes_nombre": "Enero", "mes_num": 1}, "2026-12": {"anio": 2026, "categorias": [{"confirmado": false, "fecha_limite": "2026-12-01", "id": "c1", "monto": 7600, "nombre": "Renta", "nota": "", "recurring_id": "rf_renta", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-12-05", "id": "c2", "monto": 4000, "nombre": "MBA (Didi)", "nota": "", "recurring_id": "rf_mba", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-12-05", "id": "c3", "monto": 1000, "nombre": "Servicios", "nota": "", "recurring_id": "rf_servicios", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-12-01", "id": "c4", "monto": 500, "nombre": "Gym", "nota": "", "recurring_id": "rf_gym", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-12-11", "id": "c5", "monto": 350, "nombre": "Telcel", "nota": "", "recurring_id": "rf_telcel", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-12-11", "id": "c6", "monto": 1000, "nombre": "Mercado Pago", "nota": "", "recurring_id": "rf_mercadopago", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-12-10", "id": "c7", "monto": 3000, "nombre": "BBVA", "nota": "Cuota 3/9", "tipo": "credito"}, {"confirmado": false, "fecha_limite": "2026-12-25", "id": "c8", "monto": 2000, "nombre": "Invex", "nota": "", "tipo": "credito"}, {"confirmado": false, "fecha_limite": null, "id": "c9", "monto": 0, "nombre": "Súper / despensa", "nota": "", "tipo": "variable"}, {"confirmado": false, "fecha_limite": null, "id": "c10", "monto": 0, "nombre": "Salud", "nota": "", "tipo": "variable"}, {"confirmado": false, "fecha_limite": null, "id": "c11", "monto": 0, "nombre": "Transporte / gasolina", "nota": "", "tipo": "variable"}, {"confirmado": false, "fecha_limite": null, "id": "c12", "monto": 0, "nombre": "Otros variables", "nota": "", "tipo": "variable"}], "estado": "estimado", "mes_nombre": "Diciembre", "mes_num": 12}, "2026-09": {"anio": 2026, "categorias": [{"confirmado": true, "fecha_limite": "2026-09-01", "id": "c1", "monto": 7600, "nombre": "Renta", "nota": "", "recurring_id": "rf_renta", "tipo": "fijo"}, {"confirmado": true, "fecha_limite": "2026-09-05", "id": "c2", "monto": 4000, "nombre": "MBA (Didi)", "nota": "Pago del préstamo del MBA vía Didi", "recurring_id": "rf_mba", "tipo": "fijo"}, {"confirmado": true, "fecha_limite": "2026-09-05", "id": "c3", "monto": 1000, "nombre": "Servicios", "nota": "", "recurring_id": "rf_servicios", "tipo": "fijo"}, {"confirmado": true, "fecha_limite": "2026-09-01", "id": "c4", "monto": 500, "nombre": "Gym", "nota": "", "recurring_id": "rf_gym", "tipo": "fijo"}, {"confirmado": true, "fecha_limite": "2026-09-11", "id": "c5", "monto": 300, "nombre": "Telcel", "nota": "Pagado 11/9", "recurring_id": "rf_telcel", "tipo": "fijo"}, {"confirmado": true, "fecha_limite": "2026-09-11", "id": "c6", "monto": 1000, "nombre": "Mercado Pago", "nota": "Pagado 11/9", "recurring_id": "rf_mercadopago", "tipo": "fijo"}, {"confirmado": true, "fecha_limite": "2026-09-10", "id": "c7", "monto": 5500, "nombre": "BBVA", "nota": "", "tipo": "credito"}, {"confirmado": true, "fecha_limite": "2026-09-25", "id": "c8", "monto": 11700, "nombre": "Invex", "nota": "Pagado 25/9; incluye gastos adicionales a la cuenta revolvente", "tipo": "credito"}, {"confirmado": false, "fecha_limite": null, "id": "c9", "monto": 5000, "nombre": "Variables (sin desglosar)", "nota": "Total variable de septiembre; aún sin desglosar por categoría", "tipo": "variable"}], "estado": "confirmado", "mes_nombre": "Septiembre", "mes_num": 9}, "2026-11": {"anio": 2026, "categorias": [{"confirmado": false, "fecha_limite": "2026-11-01", "id": "c1", "monto": 7600, "nombre": "Renta", "nota": "", "recurring_id": "rf_renta", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-11-05", "id": "c2", "monto": 4000, "nombre": "MBA (Didi)", "nota": "", "recurring_id": "rf_mba", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-11-05", "id": "c3", "monto": 1000, "nombre": "Servicios", "nota": "", "recurring_id": "rf_servicios", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-11-01", "id": "c4", "monto": 500, "nombre": "Gym", "nota": "", "recurring_id": "rf_gym", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-11-11", "id": "c5", "monto": 350, "nombre": "Telcel", "nota": "", "recurring_id": "rf_telcel", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-11-11", "id": "c6", "monto": 1000, "nombre": "Mercado Pago", "nota": "", "recurring_id": "rf_mercadopago", "tipo": "fijo"}, {"confirmado": false, "fecha_limite": "2026-11-10", "id": "c7", "monto": 3000, "nombre": "BBVA", "nota": "Cuota 3/11", "tipo": "credito"}, {"confirmado": false, "fecha_limite": "2026-11-25", "id": "c8", "monto": 2000, "nombre": "Invex", "nota": "", "tipo": "credito"}, {"confirmado": false, "fecha_limite": null, "id": "c9", "monto": 0, "nombre": "Súper / despensa", "nota": "", "tipo": "variable"}, {"confirmado": false, "fecha_limite": null, "id": "c10", "monto": 0, "nombre": "Salud", "nota": "", "tipo": "variable"}, {"confirmado": false, "fecha_limite": null, "id": "c11", "monto": 0, "nombre": "Transporte / gasolina", "nota": "", "tipo": "variable"}, {"confirmado": false, "fecha_limite": null, "id": "c12", "monto": 0, "nombre": "Otros variables", "nota": "", "tipo": "variable"}], "estado": "estimado", "mes_nombre": "Noviembre", "mes_num": 11}}};
+window.__ALEX360_SEED__ = {"profile":{"main":{"ingreso_libre_quincenal":28000,"moneda":"MXN","nota":"Ingreso libre: $28,000 quincenales ($56,000 al mes). Volvió a trabajar el 20 de julio de 2026; antes de esa fecha no hubo ingreso salarial en el año.","reinicio_laboral":"2026-07-20","sueldo_bruto_mensual":76100,"sueldo_libre_mensual":56000}},"credit_plan":{"schedule":{"nota":"Calendario confirmado con el banco (dic 2026). Incluye el pago extraordinario de diciembre/enero con el bono navideño para liquidar MSI y bajar la mensualidad. Conforme se liquiden los créditos, el monto baja; el gasto fijo total del presupuesto debe bajar con él.","periodos":[{"etiqueta":"Dic 2026 (liquidar Invex)","logrado":false,"monto":13051.59},{"etiqueta":"Ene 2027 (BBVA + liquidación extraordinaria)","logrado":false,"monto":32826.55},{"etiqueta":"Feb – Mar 2027","logrado":false,"monto":4781.68},{"etiqueta":"Abr 2027 – Jun 2028","logrado":false,"monto":2689},{"etiqueta":"Jul 2028 (último pago)","logrado":false,"monto":1078}]}},"credit_purchases":{},"recurring_fixed":{"rf_gym":{"activo":true,"dia_limite":1,"fecha_fin":null,"fecha_inicio":"2026-09","monto":500,"nombre":"Gym"},"rf_mba":{"activo":true,"dia_limite":5,"fecha_fin":null,"fecha_inicio":"2026-09","monto":4000,"nombre":"MBA (Didi)"},"rf_mercadopago":{"activo":true,"dia_limite":11,"fecha_fin":null,"fecha_inicio":"2026-09","monto":1000,"nombre":"Mercado Pago"},"rf_renta":{"activo":true,"dia_limite":1,"fecha_fin":null,"fecha_inicio":"2026-09","monto":15300,"nombre":"Renta"},"rf_servicios":{"activo":true,"dia_limite":5,"fecha_fin":null,"fecha_inicio":"2026-09","monto":1000,"nombre":"Servicios"},"rf_telcel":{"activo":true,"dia_limite":11,"fecha_fin":null,"fecha_inicio":"2026-09","monto":350,"nombre":"Telcel"}},"life_areas":{"amigos":{"calificacion_actual":null,"color":"#8B9691","nombre":"Amigos"},"familia":{"calificacion_actual":null,"color":"#3E7A52","nombre":"Familia"},"finanzas":{"calificacion_actual":null,"color":"#B14A3D","nombre":"Finanzas"},"relacion":{"calificacion_actual":null,"color":"#AD7A2C","nombre":"Relación"},"trabajo":{"calificacion_actual":null,"color":"#B8863B","nombre":"Trabajo"},"yo":{"calificacion_actual":"Satisfecho","color":"#2E6E68","nombre":"Yo"}},"checkins":{"ck1":{"aproximada":true,"area":"yo","calificacion":null,"comentario":"Cuerpo post cirugía, sonrisa. Aceptando mi nuevo cuerpo.","fecha":"2025-01-01"},"ck2":{"aproximada":false,"area":"yo","calificacion":null,"comentario":"Buscando alineadores para mis dientes, seguir la dieta, nueva app desarrollada. Buscaré bajar 5kg y disminuir grasa. Sigo en terapia.","fecha":"2026-09-05"},"ck3":{"aproximada":true,"area":"relacion","calificacion":null,"comentario":"Estable pero no vivimos en la misma ciudad.","fecha":"2025-01-01"},"ck4":{"aproximada":true,"area":"familia","calificacion":null,"comentario":"Meta: comprar un depa para mamá. Mamá lejos, mi hermano batallando. Mamá no quiere tomar terapia, mi hermano no quiere atención psiquiátrica.","fecha":"2025-01-01"},"ck5":{"aproximada":false,"area":"familia","calificacion":null,"comentario":"Nueva casa más cerca de la ciudad para mi mamá y mi hermano; recién amueblaron y les ayudé con la base de la TV y su sillón. La veo más seguido.","fecha":"2026-09-05"},"ck6":{"aproximada":true,"area":"trabajo","calificacion":null,"comentario":"A gusto con mi trabajo, pero busco mayores retos e income. Estrés en el trabajo.","fecha":"2025-01-01"},"ck7":{"aproximada":false,"area":"trabajo","calificacion":null,"comentario":"Recién contratado en una empresa que me está gustando: home office lunes y viernes, mismas prestaciones que WM y menos estrés.","fecha":"2026-09-05"},"ck8":{"aproximada":false,"area":"amigos","calificacion":null,"comentario":"Okay con Saltillo, pero no tengo amigos en CDMX.","fecha":"2026-09-05"},"ck9":{"aproximada":false,"area":"finanzas","calificacion":null,"comentario":"No quiero depender de una empresa económicamente.","fecha":"2026-09-05"}},"goals":{"g1":{"area":"yo","estado":"lograda","fecha_objetivo":null,"notas":"","orden":0,"prioridad":"media","titulo":"Continuar en el gym","fecha_logro":null,"pilar":"healthy"},"g10":{"area":"trabajo","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":0,"prioridad":"media","titulo":"Mejorar manejo del estrés, hablar con datos e inteligencia, ser auténtico","fecha_logro":null,"pilar":"wealthy"},"g11":{"area":"trabajo","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":1,"prioridad":"media","titulo":"Buscar puesto de gerencia","fecha_logro":null,"pilar":"wealthy"},"g12":{"area":"amigos","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":0,"prioridad":"media","titulo":"Buscar 2 nuevos amigos en círculos confiables","fecha_logro":null,"pilar":"friendships"},"g13":{"area":"finanzas","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":0,"prioridad":"media","titulo":"Seguir el plan de gastos y ahorro","fecha_logro":null,"pilar":"wealthy"},"g14":{"area":"finanzas","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":1,"prioridad":"media","titulo":"Iniciar el negocio de tortillas","fecha_logro":null,"pilar":"wealthy"},"g15":{"area":"finanzas","estado":"en_progreso","fecha_logro":null,"fecha_objetivo":"2027-03-31","notas":"Completar el fondo de emergencia (meta $300,000).","orden":2,"prioridad":"alta","titulo":"Q1 2027 — Fondo de emergencia","pilar":"wealthy"},"g16":{"area":"finanzas","estado":"no_iniciada","fecha_logro":null,"fecha_objetivo":"2027-12-31","notas":"Ahorro estimado para el resto del año (meta $200,000).","orden":3,"prioridad":"media","titulo":"Q2–Q4 2027 — Ahorro estimado","pilar":"wealthy"},"g17":{"area":"finanzas","estado":"no_iniciada","fecha_logro":null,"fecha_objetivo":"2027-05-31","notas":"Reparto de utilidades (meta $80,000).","orden":4,"prioridad":"media","titulo":"PTU 2026","pilar":"wealthy"},"g18":{"area":"finanzas","estado":"no_iniciada","fecha_logro":null,"fecha_objetivo":"2026-12-20","notas":"Prestaciones de fin de año 2026/2027 (meta $100,000).","orden":5,"prioridad":"media","titulo":"Aguinaldo + fondo de ahorro","pilar":"wealthy"},"g19":{"area":"finanzas","estado":"no_iniciada","fecha_logro":null,"fecha_objetivo":null,"notas":"Meta adicional del plan de ahorro 2027.","orden":6,"prioridad":"baja","titulo":"Bono — Vuelo a España","pilar":"wealthy"},"g2":{"area":"yo","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":1,"prioridad":"media","titulo":"Ir a clases de baile","fecha_logro":null,"pilar":"sexy"},"g3":{"area":"yo","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":2,"prioridad":"alta","titulo":"Continuar natación","fecha_logro":null,"pilar":"healthy"},"g4":{"area":"yo","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":3,"prioridad":"alta","titulo":"Seguir la dieta","fecha_logro":null,"pilar":"healthy"},"g5":{"area":"yo","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":4,"prioridad":"alta","titulo":"Mejorar sonrisa (dentista)","fecha_logro":null,"pilar":"sexy"},"g6":{"area":"yo","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":5,"prioridad":"media","titulo":"Continuar en terapia (psicólogo)","fecha_logro":null,"pilar":"sexy"},"g7":{"area":"yo","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":6,"prioridad":"media","titulo":"Visita mensual a un restaurante de mi lista","fecha_logro":null,"pilar":"dream_life"},"g8":{"area":"relacion","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":0,"prioridad":"media","titulo":"Trabajarlo en terapia de pareja","fecha_logro":null,"pilar":"love"},"g9":{"area":"familia","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":0,"prioridad":"media","titulo":"Trabajarlo en terapia (relación familiar)","fecha_logro":null,"pilar":"family"},"g20":{"area":"finanzas","estado":"no_iniciada","fecha_logro":null,"fecha_objetivo":"2028-05-31","notas":"Reparto de utilidades del año fiscal 2027 (meta $210,000).","orden":7,"prioridad":"media","titulo":"PTU 2027","pilar":"wealthy"},"g21":{"area":"trabajo","estado":"en_progreso","fecha_objetivo":null,"notas":"","orden":2,"prioridad":"alta","titulo":"Terminar la máster y titularme","fecha_logro":null,"pilar":"wealthy"},"g22":{"area":"trabajo","estado":"no_iniciada","fecha_objetivo":null,"notas":"","orden":3,"prioridad":"media","titulo":"Retomar inglés corporativo","fecha_logro":null,"pilar":"wealthy"},"g23":{"area":"yo","pilar":"dream_life","estado":"no_iniciada","fecha_logro":null,"fecha_objetivo":"2027-09-30","notas":"Roadmap Q3 2027: monetización, viajes, nuevas conexiones y experiencias — por definir fechas y presupuesto exactos.","orden":7,"prioridad":"media","titulo":"Viajar a Chiapas, Europa y Argentina"},"g24":{"area":"yo","pilar":"dream_life","estado":"no_iniciada","fecha_logro":null,"fecha_objetivo":null,"notas":"Mejorar espacios del departamento y trabajar para que el costo de vivienda represente menos del 10% del ingreso.","orden":8,"prioridad":"media","titulo":"Mejorar mi departamento y bajar el costo de vivienda"},"g25":{"area":"yo","pilar":"dream_life","estado":"no_iniciada","fecha_logro":null,"fecha_objetivo":null,"notas":"Evaluar responsablemente la posibilidad de tener un puppy.","orden":9,"prioridad":"baja","titulo":"Evaluar tener un puppy"}},"savings_goals":{"fondo_ahorro_empresa":{"nombre":"Fondo de ahorro (prestación empresa)","multiplicador":2,"quincenas":[{"aporte":1900,"fecha":"2026-07-31"},{"aporte":1900,"fecha":"2026-08-15"},{"aporte":1900,"fecha":"2026-08-31"},{"aporte":1900,"fecha":"2026-09-15"},{"aporte":1900,"fecha":"2026-09-30"},{"aporte":1900,"fecha":"2026-10-15"},{"aporte":1900,"fecha":"2026-10-31"},{"aporte":1900,"fecha":"2026-11-15"},{"aporte":1900,"fecha":"2026-11-30"},{"aporte":1900,"fecha":"2026-12-15"},{"aporte":1900,"fecha":"2026-12-31"}]},"fondo_emergencia":{"aporte_mensual_objetivo":10000,"historial":[{"fecha":"2026-09-05","monto":70000,"nota":"Saldo acumulado a la fecha","tipo":"saldo_inicial"},{"fecha":"2026-12-15","monto":25000,"nota":"Aguinaldo + fondo de ahorro proporcional 2026 (estimado)","tipo":"proyectado"}],"meta":300000,"meta_fecha":"2027-03-31","nombre":"Fondo de emergencia"},"plan_2027":{"checkpoints":[],"fecha_fin":"2027-12-31","fecha_inicio":"2027-05-01","historial":[],"nombre":"Plan de ahorro anual 2027","nota":"Cifras estimadas; ajústalas conforme se confirmen. El semáforo lo calificas tú según qué tan encarrilado vas.","total_estimado":400000}},"wishlist":{"w1":{"categoria":"material","costo":1000,"estatus":"cubierto_presupuesto","nombre":"Ropa (1 prenda al mes)","notas":"Cubierto con el presupuesto mensual","prioridad":"media","fecha_logro":null},"w10":{"categoria":"viaje","costo":null,"estatus":"pendiente","nombre":"Puerto Vallarta (visitar a mamá)","notas":"","prioridad":"alta","fecha_logro":null},"w11":{"categoria":"viaje","costo":null,"estatus":"pendiente","nombre":"Oaxaca: Zipolite","notas":"","prioridad":"media","fecha_logro":null},"w2":{"categoria":"material","costo":1000,"estatus":"pendiente","nombre":"Termo de café","notas":"Gasto único","prioridad":"baja","fecha_logro":null},"w3":{"categoria":"material","costo":12000,"estatus":"pendiente","nombre":"Tecnología (iPad mini)","notas":"Para leer y comprar solo ebooks; también sirve para mi negocio","prioridad":"media","fecha_logro":null},"w4":{"categoria":"material","costo":5000,"estatus":"pendiente","nombre":"Dije para collar","notas":"","prioridad":"baja","fecha_logro":null},"w5":{"categoria":"material","costo":5000,"estatus":"pendiente","nombre":"Correas para reloj","notas":"","prioridad":"baja","fecha_logro":null},"w6":{"categoria":"material","costo":10000,"estatus":"pendiente","nombre":"Esclava de oro","notas":"","prioridad":"baja","fecha_logro":null},"w7":{"categoria":"viaje","costo":null,"estatus":"pendiente","nombre":"Guatemala: Volcán, Tikal, Lago Atitlán","notas":"","prioridad":"media","fecha_logro":null},"w8":{"categoria":"viaje","costo":null,"estatus":"pendiente","nombre":"Chiapas: Palenque, San Cristóbal, cascadas de Agua Azul, Cañón del Sumidero","notas":"","prioridad":"media","fecha_logro":null},"w9":{"categoria":"viaje","costo":null,"estatus":"pendiente","nombre":"Huasteca Potosina","notas":"","prioridad":"media","fecha_logro":null}},"budget_months":{"2026-10":{"anio":2026,"categorias":[{"confirmado":false,"fecha_limite":"2026-10-01","id":"c1","monto":15300,"nombre":"Renta","nota":"","recurring_id":"rf_renta","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-10-05","id":"c2","monto":4000,"nombre":"MBA (Didi)","nota":"","recurring_id":"rf_mba","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-10-05","id":"c3","monto":1000,"nombre":"Servicios","nota":"","recurring_id":"rf_servicios","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-10-01","id":"c4","monto":500,"nombre":"Gym","nota":"","recurring_id":"rf_gym","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-10-11","id":"c5","monto":350,"nombre":"Telcel","nota":"","recurring_id":"rf_telcel","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-10-11","id":"c6","monto":1000,"nombre":"Mercado Pago","nota":"Pago estimado 11/10","recurring_id":"rf_mercadopago","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-10-10","id":"c7","monto":4000,"nombre":"BBVA","nota":"Cuota 3/10. Escenario alterno si no se liquida el revolvente: $8,100","tipo":"credito"},{"confirmado":false,"fecha_limite":"2026-10-25","id":"c8","monto":2000,"nombre":"Invex","nota":"","tipo":"credito"},{"confirmado":false,"fecha_limite":null,"id":"c9","monto":0,"nombre":"Súper / despensa","nota":"","tipo":"variable"},{"confirmado":false,"fecha_limite":null,"id":"c10","monto":0,"nombre":"Salud","nota":"","tipo":"variable"},{"confirmado":false,"fecha_limite":null,"id":"c11","monto":0,"nombre":"Transporte / gasolina","nota":"","tipo":"variable"},{"confirmado":false,"fecha_limite":null,"id":"c12","monto":0,"nombre":"Otros variables","nota":"","tipo":"variable"}],"estado":"estimado","mes_nombre":"Octubre","mes_num":10},"2027-01":{"anio":2027,"categorias":[{"confirmado":false,"id":"ok9qx4kq","monto":15300,"nombre":"Renta","nota":"","tipo":"fijo"},{"confirmado":false,"id":"qiaqi9cy","monto":4000,"nombre":"MBA (Didi)","nota":"","tipo":"fijo"},{"confirmado":false,"id":"69a6xgpd","monto":1000,"nombre":"Servicios","nota":"","tipo":"fijo"},{"confirmado":false,"id":"3521e29e","monto":500,"nombre":"Gym","nota":"","tipo":"fijo"},{"confirmado":false,"id":"9atcksa0","monto":350,"nombre":"Telcel","nota":"","tipo":"fijo"},{"confirmado":false,"id":"jwf58me6","monto":1000,"nombre":"Mercado Pago","nota":"Pago estimado 11/10","tipo":"fijo"},{"confirmado":false,"id":"gnkqyh25","monto":13291.1,"nombre":"BBVA","nota":"Pago regular para no generar intereses.","tipo":"credito","fecha_limite":"2027-01-01"},{"confirmado":false,"id":"s4paisgy","monto":0,"nombre":"Invex","nota":"Sin pago este mes; reinicia en febrero ($2,092.68/mes hasta marzo 2027).","tipo":"credito"},{"confirmado":false,"id":"376vu4h0","monto":0,"nombre":"Súper / despensa","nota":"","tipo":"variable"},{"confirmado":false,"id":"qj4an0b9","monto":0,"nombre":"Salud","nota":"","tipo":"variable"},{"confirmado":false,"id":"p15yy7qc","monto":0,"nombre":"Transporte / gasolina","nota":"","tipo":"variable"},{"confirmado":false,"id":"fmji6fqi","monto":0,"nombre":"Otros variables","nota":"","tipo":"variable"},{"confirmado":false,"id":"bbva_liq_extra_2027_01","monto":19535.45,"nombre":"BBVA (liquidación extraordinaria)","nota":"MSI a eliminar para bajar la mensualidad — confirmar monto final con el banco. Financiado con bono navideño.","fecha_limite":"2027-01-15","tipo":"credito"}],"estado":"estimado","mes_nombre":"Enero","mes_num":1},"2026-12":{"anio":2026,"categorias":[{"confirmado":false,"fecha_limite":"2026-12-01","id":"c1","monto":15300,"nombre":"Renta","nota":"","recurring_id":"rf_renta","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-12-05","id":"c2","monto":4000,"nombre":"MBA (Didi)","nota":"","recurring_id":"rf_mba","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-12-05","id":"c3","monto":1000,"nombre":"Servicios","nota":"","recurring_id":"rf_servicios","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-12-01","id":"c4","monto":500,"nombre":"Gym","nota":"","recurring_id":"rf_gym","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-12-11","id":"c5","monto":350,"nombre":"Telcel","nota":"","recurring_id":"rf_telcel","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-12-11","id":"c6","monto":1000,"nombre":"Mercado Pago","nota":"","recurring_id":"rf_mercadopago","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-12-10","id":"c7","monto":0,"nombre":"BBVA","nota":"Sin pago este mes (se liquida Invex con el bono navideño; BBVA se paga en enero).","tipo":"credito"},{"confirmado":false,"fecha_limite":"2026-12-28","id":"c8","monto":13051.59,"nombre":"Invex","nota":"Pago para liquidar MSI y no generar intereses (financiado con bono navideño). Confirmado con el banco.","tipo":"credito"},{"confirmado":false,"fecha_limite":null,"id":"c9","monto":0,"nombre":"Súper / despensa","nota":"","tipo":"variable"},{"confirmado":false,"fecha_limite":null,"id":"c10","monto":0,"nombre":"Salud","nota":"","tipo":"variable"},{"confirmado":false,"fecha_limite":null,"id":"c11","monto":0,"nombre":"Transporte / gasolina","nota":"","tipo":"variable"},{"confirmado":false,"fecha_limite":null,"id":"c12","monto":0,"nombre":"Otros variables","nota":"","tipo":"variable"}],"estado":"estimado","mes_nombre":"Diciembre","mes_num":12},"2026-09":{"anio":2026,"categorias":[{"confirmado":true,"fecha_limite":"2026-09-01","id":"c1","monto":7600,"nombre":"Renta","nota":"","recurring_id":"rf_renta","tipo":"fijo"},{"confirmado":true,"fecha_limite":"2026-09-05","id":"c2","monto":4000,"nombre":"MBA (Didi)","nota":"Pago del préstamo del MBA vía Didi","recurring_id":"rf_mba","tipo":"fijo"},{"confirmado":true,"fecha_limite":"2026-09-05","id":"c3","monto":1000,"nombre":"Servicios","nota":"","recurring_id":"rf_servicios","tipo":"fijo"},{"confirmado":true,"fecha_limite":"2026-09-01","id":"c4","monto":500,"nombre":"Gym","nota":"","recurring_id":"rf_gym","tipo":"fijo"},{"confirmado":true,"fecha_limite":"2026-09-11","id":"c5","monto":300,"nombre":"Telcel","nota":"Pagado 11/9","recurring_id":"rf_telcel","tipo":"fijo"},{"confirmado":true,"fecha_limite":"2026-09-11","id":"c6","monto":1000,"nombre":"Mercado Pago","nota":"Pagado 11/9","recurring_id":"rf_mercadopago","tipo":"fijo"},{"confirmado":true,"fecha_limite":"2026-09-10","id":"c7","monto":5500,"nombre":"BBVA","nota":"","tipo":"credito"},{"confirmado":true,"fecha_limite":"2026-09-25","id":"c8","monto":11700,"nombre":"Invex","nota":"Pagado 25/9; incluye gastos adicionales a la cuenta revolvente","tipo":"credito"},{"confirmado":false,"fecha_limite":null,"id":"c9","monto":5000,"nombre":"Variables (sin desglosar)","nota":"Total variable de septiembre; aún sin desglosar por categoría","tipo":"variable"}],"estado":"confirmado","mes_nombre":"Septiembre","mes_num":9},"2026-11":{"anio":2026,"categorias":[{"confirmado":false,"fecha_limite":"2026-11-01","id":"c1","monto":15300,"nombre":"Renta","nota":"","recurring_id":"rf_renta","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-11-05","id":"c2","monto":4000,"nombre":"MBA (Didi)","nota":"","recurring_id":"rf_mba","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-11-05","id":"c3","monto":1000,"nombre":"Servicios","nota":"","recurring_id":"rf_servicios","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-11-01","id":"c4","monto":500,"nombre":"Gym","nota":"","recurring_id":"rf_gym","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-11-11","id":"c5","monto":350,"nombre":"Telcel","nota":"","recurring_id":"rf_telcel","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-11-11","id":"c6","monto":1000,"nombre":"Mercado Pago","nota":"","recurring_id":"rf_mercadopago","tipo":"fijo"},{"confirmado":false,"fecha_limite":"2026-11-10","id":"c7","monto":3000,"nombre":"BBVA","nota":"Cuota 3/11","tipo":"credito"},{"confirmado":false,"fecha_limite":"2026-11-25","id":"c8","monto":2000,"nombre":"Invex","nota":"","tipo":"credito"},{"confirmado":false,"fecha_limite":null,"id":"c9","monto":0,"nombre":"Súper / despensa","nota":"","tipo":"variable"},{"confirmado":false,"fecha_limite":null,"id":"c10","monto":0,"nombre":"Salud","nota":"","tipo":"variable"},{"confirmado":false,"fecha_limite":null,"id":"c11","monto":0,"nombre":"Transporte / gasolina","nota":"","tipo":"variable"},{"confirmado":false,"fecha_limite":null,"id":"c12","monto":0,"nombre":"Otros variables","nota":"","tipo":"variable"}],"estado":"estimado","mes_nombre":"Noviembre","mes_num":11}},"checklist_2027":{"c1":{"texto":"Establecer un plan de entrenamiento y nutrición con metas físicas medibles.","done":false},"c2":{"texto":"Definir una rutina de cuidado personal, grooming y renovación de imagen.","done":false},"c3":{"texto":"Establecer hábitos de sueño, salud preventiva y reducción de alcohol.","done":false},"c4":{"texto":"Consolidar mi desempeño profesional y mantener ingresos superiores a $85K mensuales.","done":false},"c5":{"texto":"Seleccionar, estructurar y lanzar mi primer emprendimiento.","done":false},"c6":{"texto":"Construir un plan de ahorro, inversión y crecimiento patrimonial.","done":false},"c7":{"texto":"Planear y ejecutar los viajes de Chiapas, Europa y Argentina.","done":false},"c8":{"texto":"Establecer una rutina de tiempo de calidad con mi familia.","done":false},"c9":{"texto":"Fortalecer mis amistades y construir un nuevo círculo social.","done":false},"c10":{"texto":"Abrirme a una relación sana, recíproca y consciente desde el amor propio.","done":false}}};
 
 </script>
 <script>
@@ -369,9 +429,54 @@ const LocalStore = (function(){
 const state = {
   db:null, dbAvailable:null, downloads:null,
   profile:null, months:{}, creditPlan:null, creditPurchases:[], recurringFixed:[],
-  areas:{}, checkins:[], goals:[], savings:{}, wishlist:[],
+  areas:{}, checkins:[], goals:[], savings:{}, wishlist:[], checklist2027:[],
   activeTab:'resumen', currentMonthSel:null,
 };
+
+/* ================= DREAM 2027 — pilares del vision board ================= */
+const PILARES = {
+  wealthy:    { label:'Wealthy',     icon:'💰', order:1, soft:'#F3E6C9', from:'#8a6d1f', to:'#c9a44c', tagline:'Ingreso $85K+, emprendimiento, patrimonio.' },
+  healthy:    { label:'Healthy',     icon:'💪', order:2, soft:'#DCEBDD', from:'#234a2d', to:'#3f7a4e', tagline:'Fuerza, nutrición low carb, descanso.' },
+  sexy:       { label:'Sexy',        icon:'✨', order:3, soft:'#F6DCE6', from:'#7a2142', to:'#a84568', tagline:'70kg, estilo, confianza, imagen.' },
+  dream_life: { label:'Dream Life',  icon:'🌎', order:4, soft:'#DCE6F0', from:'#1f3b52', to:'#3c6688', tagline:'Chiapas, Europa, Argentina, depa.' },
+  family:     { label:'Family',      icon:'🏡', order:5, soft:'#EAD9C8', from:'#5a3a22', to:'#8a5c38', tagline:'Presencia, tiempo de calidad, acompañamiento.' },
+  love:       { label:'Love',        icon:'❤️', order:6, soft:'#F0D9DC', from:'#6b2430', to:'#9c4350', tagline:'Relaciones recíprocas, sanas y conscientes.' },
+  friendships:{ label:'Friendships', icon:'🤝', order:7, soft:'#D7E6E4', from:'#1f4a46', to:'#3d7b74', tagline:'Círculo social, conexiones significativas.' },
+};
+const PILAR_ORDER = Object.keys(PILARES).sort((a,b)=>PILARES[a].order-PILARES[b].order);
+const PILARES_HOME = ['wealthy','healthy','sexy','dream_life'];
+function pilarGoalsOf(pid){ return state.goals.filter(g=>(g.pilar||inferPilar(g.area))===pid); }
+function inferPilar(area){ return ({finanzas:'wealthy',trabajo:'wealthy',relacion:'love',familia:'family',amigos:'friendships',yo:'healthy'})[area] || 'wealthy'; }
+function pilarStats(pid){
+  const goals=pilarGoalsOf(pid);
+  const logradas=goals.filter(g=>g.estado==='lograda').length;
+  const enProgreso=goals.filter(g=>g.estado==='en_progreso').length;
+  return {total:goals.length, logradas, enProgreso, pct: goals.length?Math.round(logradas/goals.length*100):0};
+}
+const ROADMAP_2027 = [
+  {q:'Q1', rango:'Ene–Mar 2027', titulo:'Disciplina, hábitos, imagen, salud y planeación financiera.', mesInicio:'2027-01', mesFin:'2027-03'},
+  {q:'Q2', rango:'Abr–Jun 2027', titulo:'Consolidación física, crecimiento profesional y lanzamiento del emprendimiento.', mesInicio:'2027-04', mesFin:'2027-06'},
+  {q:'Q3', rango:'Jul–Sep 2027', titulo:'Monetización, viajes, nuevas conexiones y experiencias.', mesInicio:'2027-07', mesFin:'2027-09'},
+  {q:'Q4', rango:'Oct–Dic 2027', titulo:'Consolidación financiera, evaluación de resultados y cierre de objetivos.', mesInicio:'2027-10', mesFin:'2027-12'},
+];
+function goalsInRange(ymIni, ymFin){
+  return state.goals.filter(g=>{
+    if(!g.fecha_objetivo) return false;
+    const ym=g.fecha_objetivo.slice(0,7);
+    return ym>=ymIni && ym<=ymFin && g.estado!=='lograda';
+  }).sort((a,b)=>a.fecha_objetivo.localeCompare(b.fecha_objetivo));
+}
+function quarterInfo(){
+  const t=todayISO();
+  if(t<'2027-01-01'){
+    const days=Math.max(0, Math.round((new Date('2027-01-01')-new Date(t))/86400000));
+    return {label:'Q4 2026 → cerrando el año', days, next:'Q1 2027 arranca con disciplina y hábitos'};
+  }
+  const q=ROADMAP_2027.find(r=> t.slice(0,7)>=r.mesInicio && t.slice(0,7)<=r.mesFin ) || ROADMAP_2027[ROADMAP_2027.length-1];
+  const finQ=new Date(q.mesFin+'-01'); finQ.setMonth(finQ.getMonth()+1);
+  const days=Math.max(0, Math.round((finQ-new Date(t))/86400000));
+  return {label:q.q+' 2027 → '+q.titulo, days, next:null};
+}
 
 const AREA_ORDER_DEFAULT = ['yo','relacion','familia','trabajo','amigos','finanzas'];
 function areaOrder(){
@@ -574,6 +679,7 @@ function subscribeAll(){
   db.collection('goals').onSnapshot(qs=>{ state.goals=qs.docs.map(d=>({id:d.id,...d.data()})); render(); });
   db.collection('savings_goals').onSnapshot(qs=>{ const m={}; qs.docs.forEach(d=>m[d.id]=d.data()); state.savings=m; render(); });
   db.collection('wishlist').onSnapshot(qs=>{ state.wishlist=qs.docs.map(d=>({id:d.id,...d.data()})); render(); });
+  db.collection('checklist_2027').onSnapshot(qs=>{ state.checklist2027=qs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})); render(); });
 }
 
 /* ================= derived helpers ================= */
@@ -764,7 +870,42 @@ function renderResumen(){
     <div class="agenda-item"><input type="checkbox" class="payConfirm" data-month="${p.monthId}" data-cat="${escapeHtml(p.catId)}" title="Marcar como pagado">${semaforo(p.sem)}<div class="nm">${escapeHtml(p.nombre)}</div><div class="num" style="width:90px;text-align:right;">${fmt(p.monto)}</div><div class="dt">${fmtDate(p.fecha)}</div></div>
   `).join('') || '<div class="faint">Sin pagos pendientes próximos.</div>';
 
+  const qi=quarterInfo();
+  const fe=state.savings.fondo_emergencia;
+  const feActual=fondoEmergenciaActual();
+  const feProg=fe&&fe.meta?Math.round((feActual/fe.meta)*100):0;
+  const libre=state.profile?state.profile.sueldo_libre_mensual:null;
+  const metaAhorroMes=fe?fe.aporte_mensual_objetivo:null;
+  const hito=pay[0];
+
+  const pilarTilesHtml=PILARES_HOME.map(pid=>{
+    const p=PILARES[pid], st=pilarStats(pid);
+    return `<div class="pilartile" style="background:${p.soft};">
+      <span class="ic">${p.icon}</span><span class="pct">${st.total?st.logradas+'/'+st.total:'—'}</span>
+      <h4>${p.label}</h4><p>${p.tagline}</p>
+    </div>`;
+  }).join('');
+
+  const heroHtml=`
+    <div class="hero2027">
+      <div class="q">${escapeHtml(qi.label)}</div>
+      <h1>Sexy. Healthy.<br>Wealthy.</h1>
+      <div class="sub">I look good. I feel good. I do good. I live well. Construyo una vida de la que me siento orgulloso.</div>
+      <div class="countdown"><span class="num">${qi.days} días</span><span class="txt">${qi.next?escapeHtml(qi.next):'para cerrar el trimestre'}</span></div>
+    </div>
+    <h3 style="margin:0 0 2px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint);">Los 4 pilares</h3>
+    <div class="pilartiles">${pilarTilesHtml}</div>
+    <h3 style="margin:0 0 2px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint);">Snapshot financiero</h3>
+    <div class="snapshot-row">
+      <div class="kpi"><div class="value num">${libre!=null?fmt(libre):'—'}</div><div class="label">Ingreso libre/mes</div></div>
+      <div class="kpi"><div class="value num">${metaAhorroMes!=null?fmt(metaAhorroMes):'—'}</div><div class="label">Meta ahorro/mes</div></div>
+      <div class="kpi"><div class="value num">${feProg}%</div><div class="label">Fondo emergencia</div></div>
+    </div>
+    ${hito?`<div class="hito-card"><div class="tag">Próximo hito</div><h4>${escapeHtml(hito.nombre)}</h4><p>${fmt(hito.monto)} el ${fmtDate(hito.fecha)}.</p></div>`:''}
+  `;
+
   host.innerHTML=`
+    ${heroHtml}
     <div class="grid2">
       <div class="card">
         <h2>Próximos pagos</h2>
@@ -852,7 +993,7 @@ function renderPresupuesto(){
         <span class="footer-save"></span>
       </div>
       <div class="twrap"><table>
-        <thead><tr><th style="width:22px;"></th><th class="mw-name">Categoría</th><th style="width:92px;">Tipo</th><th class="num" style="width:100px;">Monto</th><th style="width:110px;">Fecha límite</th><th style="width:62px;">Pagado</th><th class="mw-note">Nota</th><th style="width:30px;"></th></tr></thead>
+        <thead><tr><th style="width:22px;"></th><th class="mw-name">Categoría</th><th style="width:92px;">Tipo</th><th class="num" style="width:122px;">Monto</th><th style="width:110px;">Fecha límite</th><th style="width:62px;">Pagado</th><th class="mw-note">Nota</th><th style="width:30px;"></th></tr></thead>
         <tbody id="catBody">${rows || '<tr><td colspan="8" class="faint">Sin categorías, agrega una abajo.</td></tr>'}</tbody>
         <tfoot>
           <tr><td></td><td colspan="2"><strong>Fijos</strong></td><td class="num">${fmt(totals.fijos)}</td><td colspan="4"></td></tr>
@@ -1343,56 +1484,104 @@ function renderAreas(){
 
 /* ================= METAS ================= */
 const ESTADOS=[{v:'no_iniciada',label:'No iniciada',cls:'neutral'},{v:'en_progreso',label:'En progreso',cls:'warn'},{v:'lograda',label:'Lograda',cls:'good'}];
+const PILAR_DEFAULT_AREA = {wealthy:'finanzas', healthy:'yo', sexy:'yo', dream_life:'yo', family:'familia', love:'relacion', friendships:'amigos'};
+function checklistProgressHtml(){
+  const items=state.checklist2027;
+  const done=items.filter(i=>i.done).length;
+  const rows=items.map(it=>`
+    <div class="checkrow"><input type="checkbox" class="chk2027" data-id="${it.id}" ${it.done?'checked':''}><label class="${it.done?'done':''}">${escapeHtml(it.texto)}</label></div>
+  `).join('');
+  return `<div class="card">
+    <div class="row between"><h2 style="margin:0;">Mis 10 accionables prioritarios</h2><span class="faint">${done}/${items.length} completados</span></div>
+    ${rows}
+  </div>`;
+}
+function proximasFechasHtml(){
+  const items=state.goals.filter(g=>g.fecha_objetivo && g.estado!=='lograda').sort((a,b)=>a.fecha_objetivo.localeCompare(b.fecha_objetivo));
+  const rows=items.map(g=>`<div class="agenda-item"><div class="nm">${escapeHtml(g.titulo)}</div><div class="dt num">${fmtDate(g.fecha_objetivo)}</div></div>`).join('') || '<div class="faint">Sin fechas objetivo todavía.</div>';
+  return `<div class="card"><h2>Próximas fechas objetivo</h2>${rows}</div>`;
+}
+function roadmapHtml(){
+  const items=ROADMAP_2027.map(q=>{
+    const goals=goalsInRange(q.mesInicio,q.mesFin);
+    const detalle=goals.length
+      ? 'Incluye: '+goals.map(g=>escapeHtml(g.titulo)+' (🎯 '+fmtDate(g.fecha_objetivo)+')').join(' · ')+'.'
+      : (q.q==='Q3' ? 'Chiapas, Europa o Argentina — por definir fechas exactas.' : 'Sin fechas confirmadas todavía en este trimestre.');
+    return `<div class="rq"><div class="dot"></div><div class="qlabel">${q.q} · ${escapeHtml(q.rango)}</div>
+      <div class="box"><h4>${escapeHtml(q.titulo)}</h4><p>${detalle}</p></div></div>`;
+  }).join('');
+  return `<div class="card"><h2 style="margin-top:0;">Dashboard general · Roadmap 2027</h2>
+    <div class="desc">Tu año completo de un vistazo, con fechas objetivo reales de tus metas.</div>
+    <div class="roadmap">${items}</div>
+  </div>`;
+}
+function pilarCardHtml(pid){
+  const p=PILARES[pid];
+  const goals=pilarGoalsOf(pid).filter(g=>g.estado!=='lograda').sort((a,b)=>(a.orden||0)-(b.orden||0));
+  const stats=pilarStats(pid);
+  const goalsHtml=goals.map(g=>`
+    <div class="goalcard2" data-id="${g.id}">
+      <div class="toprow">
+        <input type="text" class="inline-input goalTitulo2 goalTitulo" value="${escapeHtml(g.titulo)}">
+        <select class="goalEstado">${ESTADOS.map(e=>`<option value="${e.v}" ${e.v===g.estado?'selected':''}>${e.label}</option>`).join('')}</select>
+      </div>
+      <div class="metarow">
+        <span class="faint">Prioridad</span>
+        <select class="goalPrioridad mw-sel" style="min-width:90px;">${PRIORIDADES.map(pr=>`<option value="${pr}" ${pr===(g.prioridad||'media')?'selected':''}>${pr}</option>`).join('')}</select>
+        <span class="faint">🎯</span>
+        <input type="date" class="inline-input goalFecha" style="width:140px;" value="${g.fecha_objetivo||''}">
+        <button class="btn ghost small goalDel" style="margin-left:auto;" title="Eliminar">✕</button>
+      </div>
+      <textarea class="goalNotas2 goalNotas" placeholder="Notas / plan de acción">${escapeHtml(g.notas||'')}</textarea>
+    </div>`).join('') || '<div class="faint" style="padding:8px 0;">Sin metas activas en este pilar.</div>';
+
+  return `<div class="pilarcard" data-pilar="${pid}">
+    <div class="phead" style="background:linear-gradient(135deg,${p.from},${p.to});">
+      <div class="ptag">Pilar ${p.order} · ${stats.logradas}/${stats.total} logradas${stats.enProgreso?' · '+stats.enProgreso+' en progreso':''}</div>
+      <h3>${p.icon} ${p.label}</h3>
+      <p>${p.tagline}</p>
+    </div>
+    <div class="pbody">
+      ${goalsHtml}
+      <div class="row" style="margin-top:10px; gap:8px;">
+        <input type="text" class="inline-input newGoalTitle" data-pilar="${pid}" placeholder="Nueva meta para ${p.label}..." style="border:1px solid var(--border);">
+        <button class="btn small addGoalBtn" data-pilar="${pid}">+ Agregar</button>
+      </div>
+    </div>
+  </div>`;
+}
 function renderMetas(){
   const host=document.getElementById('panel-metas');
-  const ord=areaOrder();
-  const activeGoals=state.goals.filter(g=>g.estado!=='lograda');
   const archivedGoals=state.goals.filter(g=>g.estado==='lograda');
 
-  const groups=ord.map(id=>{
-    const goals=activeGoals.filter(g=>g.area===id).sort((a,b)=>(a.orden||0)-(b.orden||0));
-    const rows=goals.map(g=>`
-      <tr class="goalrow" data-id="${g.id}">
-        <td class="mw-name"><input type="text" class="inline-input goalTitulo" value="${escapeHtml(g.titulo)}"></td>
-        <td class="mw-sel"><select class="goalPrioridad">${PRIORIDADES.map(p=>`<option value="${p}" ${p===(g.prioridad||'media')?'selected':''}>${p}</option>`).join('')}</select></td>
-        <td class="mw-sel"><select class="goalEstado">${ESTADOS.map(e=>`<option value="${e.v}" ${e.v===g.estado?'selected':''}>${e.label}</option>`).join('')}</select></td>
-        <td style="min-width:112px;"><input type="date" class="inline-input goalFecha" value="${g.fecha_objetivo||''}"></td>
-        <td class="mw-note"><input type="text" class="inline-input goalNotas" value="${escapeHtml(g.notas||'')}" placeholder="Notas / plan de acción"></td>
-        <td><button class="btn ghost small goalDel">✕</button></td>
-      </tr>`).join('') || '<tr><td colspan="6" class="faint" style="padding:6px 0;">Sin metas activas.</td></tr>';
-    return `<div class="goalgroup"><h3>${escapeHtml(areaLabel(id))}</h3>
-      <div class="twrap"><table>
-        <thead><tr><th class="mw-name">Meta</th><th class="mw-sel">Prioridad</th><th class="mw-sel">Estado</th><th style="min-width:112px;">Fecha objetivo</th><th class="mw-note">Notas / plan de acción</th><th></th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table></div>
-      <div class="row" style="margin-top:8px; gap:8px;">
-        <input type="text" class="inline-input newGoalTitle" data-area="${id}" placeholder="Nueva meta para ${escapeHtml(areaLabel(id))}..." style="border:1px solid var(--border);">
-        <button class="btn small addGoalBtn" data-area="${id}">+ Agregar</button>
-      </div></div>`;
-  }).join('');
+  const pilaresHtml=PILAR_ORDER.map(pid=>pilarCardHtml(pid)).join('');
 
   const byYear={};
   archivedGoals.forEach(g=>{ const y=(g.fecha_logro||'').slice(0,4)||'Sin fecha'; (byYear[y]=byYear[y]||[]).push(g); });
   const years=Object.keys(byYear).sort().reverse();
   const archiveHtml=years.map(y=>{
-    const byArea={};
-    byYear[y].forEach(g=>{ (byArea[g.area]=byArea[g.area]||[]).push(g); });
-    const areasHtml=Object.keys(byArea).map(aid=>`
-      <div class="archivegroup"><h4>${escapeHtml(areaLabel(aid))}</h4>
-      ${byArea[aid].map(g=>`<div class="archiverow"><span>🏆 ${escapeHtml(g.titulo)}</span><span class="faint">${fmtDate(g.fecha_logro)}</span></div>`).join('')}</div>
+    const byPilar={};
+    byYear[y].forEach(g=>{ const pid=g.pilar||inferPilar(g.area); (byPilar[pid]=byPilar[pid]||[]).push(g); });
+    const pilaresArchHtml=Object.keys(byPilar).map(pid=>`
+      <div class="archivegroup"><h4>${PILARES[pid]?PILARES[pid].icon+' '+PILARES[pid].label:pid}</h4>
+      ${byPilar[pid].map(g=>`<div class="archiverow"><span>🏆 ${escapeHtml(g.titulo)}</span><span class="faint">${fmtDate(g.fecha_logro)}</span></div>`).join('')}</div>
     `).join('');
-    return `<div><h4 style="margin:14px 0 2px; font-size:13px;">${y}</h4>${areasHtml}</div>`;
+    return `<div><h4 style="margin:14px 0 2px; font-size:13px;">${y}</h4>${pilaresArchHtml}</div>`;
   }).join('') || '<div class="faint">Aún no hay metas logradas.</div>';
 
   host.innerHTML=`
-    <h1 class="pagetitle">Metas y plan de acción</h1>
-    <div class="pagesub">Una meta por área, con estatus y fecha objetivo.</div>
-    <div class="card">${groups}
+    <h1 class="pagetitle">Tu DREAM 2027, por pilar</h1>
+    <div class="pagesub">Las mismas metas, planes y notas de siempre — agrupadas como tu visión, no como una base de datos.</div>
+    ${roadmapHtml()}
+    ${checklistProgressHtml()}
+    ${proximasFechasHtml()}
+    ${pilaresHtml}
+    <div class="card">
       <details class="archive"><summary>🏆 Logros (${archivedGoals.length})</summary>${archiveHtml}</details>
     </div>
   `;
 
-  host.querySelectorAll('.goalrow').forEach(row=>{
+  host.querySelectorAll('.goalcard2').forEach(row=>{
     const id=row.dataset.id;
     row.querySelector('.goalTitulo').addEventListener('change', e=>updateGoal(id,{titulo:e.target.value}));
     row.querySelector('.goalPrioridad').addEventListener('change', e=>updateGoal(id,{prioridad:e.target.value}));
@@ -1407,10 +1596,15 @@ function renderMetas(){
   });
   host.querySelectorAll('.addGoalBtn').forEach(b=>b.addEventListener('click', ()=>{
     if(!state.db) return;
-    const area=b.dataset.area, input=host.querySelector('.newGoalTitle[data-area="'+area+'"]');
+    const pid=b.dataset.pilar, input=host.querySelector('.newGoalTitle[data-pilar="'+pid+'"]');
     const titulo=input.value.trim(); if(!titulo) return;
-    const orden=state.goals.filter(g=>g.area===area).length;
-    state.db.collection('goals').add({area,titulo,estado:'no_iniciada',fecha_objetivo:null,notas:'',orden,fecha_logro:null,prioridad:'media'}).then(()=>{ input.value=''; });
+    const area=PILAR_DEFAULT_AREA[pid]||'yo';
+    const orden=state.goals.filter(g=>(g.pilar||inferPilar(g.area))===pid).length;
+    state.db.collection('goals').add({area,pilar:pid,titulo,estado:'no_iniciada',fecha_objetivo:null,notas:'',orden,fecha_logro:null,prioridad:'media'}).then(()=>{ input.value=''; });
+  }));
+  host.querySelectorAll('.chk2027').forEach(cb=>cb.addEventListener('change', e=>{
+    if(!state.db) return;
+    state.db.doc('checklist_2027/'+e.target.dataset.id).update({done:e.target.checked}).catch(()=>{});
   }));
 }
 function updateGoal(id, patch){ if(!state.db) return; state.db.doc('goals/'+id).update(patch).catch(()=>{}); }
@@ -1430,13 +1624,13 @@ function renderDeseos(){
     const rows=list.map(w=>`
       <tr data-id="${w.id}">
         <td class="mw-name"><input type="text" class="inline-input wName" value="${escapeHtml(w.nombre)}"></td>
-        <td class="num" style="width:96px;"><input type="number" class="inline-input wCosto rownum" value="${w.costo!=null?w.costo:''}" placeholder="—"></td>
+        <td class="num" style="width:112px;"><input type="number" class="inline-input wCosto rownum" value="${w.costo!=null?w.costo:''}" placeholder="—"></td>
         <td class="mw-sel"><select class="wPrioridad">${PRIORIDADES.map(p=>`<option value="${p}" ${p===w.prioridad?'selected':''}>${p}</option>`).join('')}</select></td>
         <td class="mw-sel"><select class="wEstatus">${estatusOptions(cat).map(s=>`<option value="${s}" ${s===w.estatus?'selected':''}>${s.replace('_',' ')}</option>`).join('')}</select></td>
         <td class="mw-note"><input type="text" class="inline-input wNotas" value="${escapeHtml(w.notas||'')}"></td>
         <td><button class="btn ghost small wDel">✕</button></td>
       </tr>`).join('') || `<tr><td colspan="6" class="faint">Sin elementos.</td></tr>`;
-    return `<div class="twrap"><table><thead><tr><th class="mw-name">Nombre</th><th class="num" style="width:96px;">Costo</th><th class="mw-sel">Prioridad</th><th class="mw-sel">Estatus</th><th class="mw-note">Notas</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div class="twrap"><table><thead><tr><th class="mw-name">Nombre</th><th class="num" style="width:112px;">Costo</th><th class="mw-sel">Prioridad</th><th class="mw-sel">Estatus</th><th class="mw-note">Notas</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
   const byYear={};
