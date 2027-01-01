@@ -272,6 +272,40 @@
   .goalcard2 input.goalTitulo2{ font-size:14.5px; font-weight:600; border:none; background:none; padding:0; flex:1 1 0%; width:auto; min-width:0; }
   .goalcard2 .metarow{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; align-items:center; }
   .goalcard2 .goalNotas2{ width:100%; margin-top:8px; border:1px solid var(--border); border-radius:var(--radius-s); padding:7px 9px; font-size:13px; background:var(--surface-2); resize:vertical; min-height:36px; font-family:inherit; }
+
+  /* ===== Inicio v2 (consolidado) ===== */
+  .topline{ display:flex; align-items:baseline; justify-content:space-between; padding:2px 2px 10px; }
+  .topline .q{ font-size:11.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-faint); }
+  .topline .cd{ font-size:12.5px; color:var(--ink-muted); }
+  .topline .cd b{ color:var(--ink); font-family:'IBM Plex Mono',monospace; }
+  .mantra2{ border-radius:var(--radius-l); padding:20px 20px 22px; margin-bottom:18px; color:#FBF8F0; background:linear-gradient(160deg,#17171a,#2a2a1f 140%); }
+  .mantra2 h1{ font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:clamp(24px,6vw,30px); line-height:1.12; margin:0 0 6px; color:#FBF8F0; }
+  .mantra2 p{ margin:0; font-size:12.5px; color:#CFCBBC; max-width:38ch; }
+  .sectionhead{ display:flex; justify-content:space-between; align-items:baseline; margin:18px 2px 8px; }
+  .sectionhead h3{ font-size:12px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-faint); font-weight:700; margin:0; }
+  .sectionhead a{ font-size:12px; color:var(--ink-muted); text-decoration:none; }
+  .sectionhead a:hover{ color:var(--ink); }
+  .snapgrid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+  .snaptile{ border-radius:var(--radius-m); padding:13px 14px; }
+  .snaptile.ahorro{ grid-column:1/-1; display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow); }
+  .snaptile.ahorro .ic{ font-size:22px; flex:0 0 auto; }
+  .snaptile.ahorro .val{ font-size:17px; font-weight:600; }
+  .snaptile.ahorro .sub{ font-size:12px; color:var(--ink-muted); margin-top:2px; }
+  .snaptile.ahorro.pos{ background:var(--good-soft); border-color:transparent; }
+  .snaptile.ahorro.pos .val, .snaptile.ahorro.pos .ic{ color:var(--good); }
+  .snaptile.ahorro.neg{ background:var(--bad-soft); border-color:transparent; }
+  .snaptile.ahorro.neg .val, .snaptile.ahorro.neg .ic{ color:var(--bad); }
+  .snaptile.ahorro.neg .sub{ color:var(--bad); opacity:.85; }
+  .digest .drow{ display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); }
+  .digest .drow:last-child{ border-bottom:none; padding-bottom:0; }
+  .digest .drow:first-child{ padding-top:0; }
+  .digest .nm{ flex:1; font-size:13px; }
+  .digest .meta{ font-size:12px; color:var(--ink-faint); white-space:nowrap; }
+  .digest .streakline{ font-size:13px; }
+  .digest .streakline b{ font-family:'IBM Plex Mono',monospace; }
+  .areastrip{ display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; }
+  .areaitem{ flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:5px; width:56px; text-align:center; }
+  .areaitem span{ font-size:10.5px; color:var(--ink-muted); line-height:1.2; }
   .pillstate{ font-size:11px; padding:3px 9px; border-radius:999px; font-weight:600; white-space:nowrap; }
   .pillstate.lograda{ background:var(--good-soft,#dff0e2); color:var(--good,#2e7d3b); }
   .pillstate.en_progreso{ background:var(--warn-soft,#fbead0); color:var(--warn,#9a6a1d); }
@@ -299,7 +333,6 @@
     </div>
   </div>
   <div id="dbBanner"></div>
-  <div class="kpirow" id="kpiRow"></div>
   <div class="tabs" id="tabs">
     <button class="tab" data-tab="resumen">Resumen</button>
     <button class="tab" data-tab="presupuesto">Presupuesto</button>
@@ -499,8 +532,9 @@ function ymAdd(ym, delta){ let [y,m]=ym.split('-').map(Number); m+=delta; while(
 function ymDiff(a,b){ const [ay,am]=a.split('-').map(Number), [by,bm]=b.split('-').map(Number); return (by-ay)*12+(bm-am); }
 function ymCompare(a,b){ return a<b?-1:a>b?1:0; }
 
+function clampPct(pct){ pct=Number(pct); if(isNaN(pct)) return 0; return Math.max(0, Math.min(100, pct)); }
 function ring(pct, size, color, bold, faint){
-  pct = Math.max(0, Math.min(100, pct||0));
+  pct = clampPct(pct);
   const r=(size/2)-8, c=2*Math.PI*r, off=c*(1-pct/100);
   return `<div class="ringwrap" style="width:${size}px;height:${size}px;">
     <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
@@ -724,7 +758,7 @@ function fondoEmergenciaActual(){
 
 /* ================= render dispatch ================= */
 function render(){
-  renderKpis(); renderTabsBar();
+  renderTabsBar();
   if(state.activeTab==='resumen') renderResumen();
   if(state.activeTab==='presupuesto') renderPresupuesto();
   if(state.activeTab==='creditos') renderCreditos();
@@ -750,7 +784,7 @@ function renderKpis(){
   const fe=state.savings.fondo_emergencia;
   const feActual=fondoEmergenciaActual();
   const feMeta=fe?fe.meta:null;
-  const feProg=fe&&feMeta?Math.round((feActual/feMeta)*100):0;
+  const feProg=fe&&feMeta?clampPct(Math.round((feActual/feMeta)*100)):0;
   const feDone=fe&&feMeta?feActual>=feMeta:false;
 
   const plan=state.savings.plan_2027;
@@ -758,7 +792,7 @@ function renderKpis(){
   if(plan){
     const aportes=(plan.historial||[]).reduce((a,h)=>a+(Number(h.monto)||0),0);
     const total=plan.total_estimado||1;
-    plan2027Pct = feDone ? Math.min(100, Math.round((aportes/total)*100)) : 0;
+    plan2027Pct = feDone ? clampPct(Math.round((aportes/total)*100)) : 0;
   }
 
   const curId=currentOrLatestMonthId();
@@ -854,97 +888,85 @@ function renderResumen(){
   const ord=areaOrder();
   const streak=computeStreak();
   const stats=achievementStats();
-
-  const areasHtml=ord.map(id=>{
-    const lc=areaLastCheckin(id);
-    const fresh=freshnessColor(lc?lc.fecha:null);
-    const rat=lc?lc.calificacion:null;
-    return `<div class="kpi" style="padding:12px 14px;">
-      <div class="row between"><strong style="font-size:13.5px;">${escapeHtml(areaLabel(id))}</strong>${semaforo(fresh)}</div>
-      <div class="faint" style="margin-top:6px;">${lc?('Últ. check-in: '+fmtDate(lc.fecha)+(rat?' · '+SCALE.find(s=>s.lvl===rat).label:'')):'Sin check-ins'}</div>
-    </div>`;
-  }).join('');
-
   const pay=upcomingPayments();
-  const payHtml=pay.map(p=>`
-    <div class="agenda-item"><input type="checkbox" class="payConfirm" data-month="${p.monthId}" data-cat="${escapeHtml(p.catId)}" title="Marcar como pagado">${semaforo(p.sem)}<div class="nm">${escapeHtml(p.nombre)}</div><div class="num" style="width:90px;text-align:right;">${fmt(p.monto)}</div><div class="dt">${fmtDate(p.fecha)}</div></div>
-  `).join('') || '<div class="faint">Sin pagos pendientes próximos.</div>';
-
   const qi=quarterInfo();
   const fe=state.savings.fondo_emergencia;
   const feActual=fondoEmergenciaActual();
-  const feProg=fe&&fe.meta?Math.round((feActual/fe.meta)*100):0;
+  const feProg=fe&&fe.meta?clampPct(Math.round((feActual/fe.meta)*100)):0;
   const libre=state.profile?state.profile.sueldo_libre_mensual:null;
-  const metaAhorroMes=fe?fe.aporte_mensual_objetivo:null;
   const hito=pay[0];
+
+  const curId=currentOrLatestMonthId();
+  const curMonth=curId?state.months[curId]:null;
+  const totals=curMonth?monthTotals(curMonth):null;
+
+  const ids=monthIds();
+  const gastoAcum=ids.reduce((a,id)=>a+monthTotals(state.months[id]).total,0);
+  const ingresoAcum=(libre||0)*ids.length;
+  const ahorroImplicito=ingresoAcum-gastoAcum;
+  const ahorroPos=ahorroImplicito>=0;
 
   const pilarTilesHtml=PILARES_HOME.map(pid=>{
     const p=PILARES[pid], st=pilarStats(pid);
     return `<div class="pilartile" style="background:${p.soft};">
       <span class="ic">${p.icon}</span><span class="pct">${st.total?st.logradas+'/'+st.total:'—'}</span>
-      <h4>${p.label}</h4><p>${p.tagline}</p>
+      <h4>${p.label}</h4>
     </div>`;
   }).join('');
 
-  const heroHtml=`
-    <div class="hero2027">
-      <div class="q">${escapeHtml(qi.label)}</div>
-      <h1>Sexy. Healthy.<br>Wealthy.</h1>
-      <div class="sub">I look good. I feel good. I do good. I live well. Construyo una vida de la que me siento orgulloso.</div>
-      <div class="countdown"><span class="num">${qi.days} días</span><span class="txt">${qi.next?escapeHtml(qi.next):'para cerrar el trimestre'}</span></div>
-    </div>
-    <h3 style="margin:0 0 2px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint);">Los 4 pilares</h3>
-    <div class="pilartiles">${pilarTilesHtml}</div>
-    <h3 style="margin:0 0 2px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint);">Snapshot financiero</h3>
-    <div class="snapshot-row">
-      <div class="kpi"><div class="value num">${libre!=null?fmt(libre):'—'}</div><div class="label">Ingreso libre/mes</div></div>
-      <div class="kpi"><div class="value num">${metaAhorroMes!=null?fmt(metaAhorroMes):'—'}</div><div class="label">Meta ahorro/mes</div></div>
-      <div class="kpi"><div class="value num">${feProg}%</div><div class="label">Fondo emergencia</div></div>
-    </div>
-    ${hito?`<div class="hito-card"><div class="tag">Próximo hito</div><h4>${escapeHtml(hito.nombre)}</h4><p>${fmt(hito.monto)} el ${fmtDate(hito.fecha)}.</p></div>`:''}
-  `;
+  // "Esta semana": pagos próximos (sin repetir el que ya se muestra como hito) + racha + 1 foco de prioridad
+  const digestRows=[];
+  pay.slice(hito?1:0, hito?3:2).forEach(p=>{
+    digestRows.push(`<div class="drow"><input type="checkbox" class="payConfirm" data-month="${p.monthId}" data-cat="${escapeHtml(p.catId)}" title="Marcar como pagado">${semaforo(p.sem)}<div class="nm">${escapeHtml(p.nombre)}</div><div class="meta num">${fmt(p.monto)} · ${fmtDate(p.fecha)}</div></div>`);
+  });
+  if(!pay.length) digestRows.push('<div class="drow faint">Sin pagos pendientes próximos.</div>');
+  digestRows.push(`<div class="drow"><span class="streakline">🔥 <b>${streak}</b> ${streak===1?'mes':'meses'} seguidos actualizando tus áreas de vida</span></div>`);
+  if(stats.focus[0]){
+    const f=stats.focus[0];
+    digestRows.push(`<div class="drow"><span class="pill bad">Alta</span><div class="nm">${escapeHtml(f.nombre)}</div><div class="meta">${escapeHtml(f.area)}</div></div>`);
+  }
+
+  const areastripHtml=ord.map(id=>{
+    const lc=areaLastCheckin(id);
+    const fresh=freshnessColor(lc?lc.fecha:null);
+    return `<div class="areaitem">${semaforo(fresh)}<span>${escapeHtml(areaLabel(id))}</span></div>`;
+  }).join('');
 
   host.innerHTML=`
-    ${heroHtml}
-    <div class="grid2">
-      <div class="card">
-        <h2>Próximos pagos</h2>
-        <div class="desc">Gastos fijos y créditos sin confirmar, ordenados por fecha límite.</div>
-        ${payHtml}
-      </div>
-      <div class="stack">
-        <div class="card">
-          <h2>Racha de check-ins</h2>
-          <div class="streak"><span class="flame">🔥</span> ${streak} ${streak===1?'mes':'meses'} seguidos actualizando tus áreas de vida</div>
-        </div>
-        <div class="card">
-          <h2>Metas y deseos logrados · ${stats.year}</h2>
-          <div class="row wrap" style="gap:10px;">
-            <div class="kpi" style="flex:1; padding:10px 12px;">
-              <div class="row between"><strong style="font-size:13px;">Metas</strong>${semaforo(stats.metasSem)}</div>
-              <div class="value num" style="font-size:18px; margin-top:2px;">${stats.metasPct}%</div>
-              <div class="faint">${stats.metasLogradas} logradas · ${stats.metasFaltan} por lograr</div>
-            </div>
-            <div class="kpi" style="flex:1; padding:10px 12px;">
-              <div class="row between"><strong style="font-size:13px;">Deseos</strong>${semaforo(stats.deseosSem)}</div>
-              <div class="value num" style="font-size:18px; margin-top:2px;">${stats.deseosPct}%</div>
-              <div class="faint">${stats.deseosLogrados} cumplidos · ${stats.deseosFaltan} por cumplir</div>
-            </div>
-          </div>
+    <div class="topline">
+      <div class="q">${escapeHtml(qi.label)}</div>
+      <div class="cd"><b>${qi.days} días</b> ${qi.next?escapeHtml(qi.next):'para cerrar el trimestre'}</div>
+    </div>
+    <div class="mantra2">
+      <h1>Sexy. Healthy.<br>Wealthy.</h1>
+      <p>I look good. I feel good. I do good. I live well.</p>
+    </div>
+
+    <div class="sectionhead"><h3>Los 4 pilares</h3></div>
+    <div class="pilartiles">${pilarTilesHtml}</div>
+
+    <div class="sectionhead"><h3>Snapshot financiero</h3></div>
+    <div class="snapgrid">
+      <div class="kpi"><div class="label">Ingreso libre/mes</div><div class="value num">${libre!=null?fmt(libre):'—'}</div></div>
+      <div class="kpi"><div class="label">Gasto del mes${curMonth?' · '+curMonth.mes_nombre:''}</div><div class="value num">${totals?fmt(totals.total):'—'}</div></div>
+      <div class="kpi ringkpi">${ring(feProg,64,'var(--ink)',feProg+'%','fondo emerg.')}</div>
+      <div class="snaptile ahorro ${ahorroPos?'pos':'neg'}">
+        <div class="ic">${ahorroPos?'▲':'▼'}</div>
+        <div>
+          <div class="val num">${ahorroPos?'+':'−'}${fmt(Math.abs(ahorroImplicito))} ahorro implícito</div>
+          <div class="sub">${ahorroPos?'Vas por debajo de tu ingreso acumulado este año — bien.':'Gastaste más de lo que ingresaste este año. Revisa Presupuesto.'}</div>
         </div>
       </div>
     </div>
-    <div class="card">
-      <h2>Focos de prioridad</h2>
-      <div class="desc">Metas y deseos activos marcados como prioridad alta — edítalos en Metas o Deseos.</div>
-      ${stats.focus.length ? stats.focus.map(f=>`
-        <div class="agenda-item"><span class="pill bad">Alta</span><div class="nm">${escapeHtml(f.nombre)}</div><div class="dt">${escapeHtml(f.area)} · ${f.tipo}</div></div>
-      `).join('') : '<div class="faint">Marca prioridad "alta" en una meta o deseo para que aparezca aquí.</div>'}
-    </div>
-    <div class="card">
-      <h2>Áreas de vida — frescura</h2>
-      <div class="cardsgrid" style="margin-top:8px;">${areasHtml}</div>
-    </div>
+
+    ${hito?`<div class="sectionhead"><h3>Próximo hito</h3></div>
+    <div class="card hito-card"><div class="tag">Pago próximo</div><h4>${escapeHtml(hito.nombre)}</h4><p>${fmt(hito.monto)} el ${fmtDate(hito.fecha)}.</p></div>`:''}
+
+    <div class="sectionhead"><h3>Esta semana</h3><a href="#" data-gotab="presupuesto">Ver todo →</a></div>
+    <div class="card digest">${digestRows.join('')}</div>
+
+    <div class="sectionhead"><h3>Áreas de vida</h3><a href="#" data-gotab="areas">Abrir pestaña →</a></div>
+    <div class="card"><div class="areastrip">${areastripHtml}</div></div>
   `;
 
   host.querySelectorAll('.payConfirm').forEach(cb=>cb.addEventListener('change', e=>{
@@ -954,6 +976,11 @@ function renderResumen(){
     const m=state.months[monthId]; if(!m) return;
     const cats=(m.categorias||[]).map((c,i)=> String(c.id||i)===catId ? {...c, confirmado:true} : c);
     state.db.doc('budget_months/'+monthId).update({categorias:cats}).catch(()=>{ e.target.checked=false; });
+  }));
+  host.querySelectorAll('[data-gotab]').forEach(a=>a.addEventListener('click', e=>{
+    e.preventDefault();
+    const tabBtn=document.querySelector(`.tab[data-tab="${a.dataset.gotab}"]`);
+    if(tabBtn) tabBtn.click();
   }));
 }
 
@@ -1297,7 +1324,7 @@ function renderAhorro(){
   const fe=state.savings.fondo_emergencia||{historial:[]};
   const feActual=fondoEmergenciaActual();
   const feProy=(fe.historial||[]).filter(h=>h.tipo==='proyectado').reduce((a,h)=>a+(Number(h.monto)||0),0);
-  const prog=fe.meta?Math.min(100,Math.round((feActual/fe.meta)*100)):0;
+  const prog=fe.meta?clampPct(Math.round((feActual/fe.meta)*100)):0;
 
   const histRows=(fe.historial||[]).slice().sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')).map(h=>{
     const tp=h.tipo==='proyectado'?'<span class="pill warn">Proyectado</span>':h.tipo==='saldo_inicial'?'<span class="pill neutral">Saldo inicial</span>':'<span class="pill good">Aporte</span>';
@@ -1317,7 +1344,7 @@ function renderAhorro(){
   const plan=state.savings.plan_2027||{};
   const feDone = fe.meta ? feActual>=fe.meta : false;
   const planAportes=(plan.historial||[]).reduce((a,h)=>a+(Number(h.monto)||0),0);
-  const planPct = plan.total_estimado ? Math.min(100, Math.round((feDone?planAportes:0)/plan.total_estimado*100)) : 0;
+  const planPct = plan.total_estimado ? clampPct(Math.round((feDone?planAportes:0)/plan.total_estimado*100)) : 0;
   const planHistRows=(plan.historial||[]).slice().sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')).map(h=>
     `<tr><td>${fmtDate(h.fecha)}</td><td class="num">${fmt(h.monto)}</td><td>${escapeHtml(h.nota||'')}</td></tr>`
   ).join('');
