@@ -324,10 +324,20 @@
 </style>
 </head>
 <body>
+<script>
+  // Aplica el tema guardado ANTES de pintar, para evitar parpadeo (flash) al cargar.
+  (function(){
+    try{
+      const saved = localStorage.getItem('alex360_theme');
+      if(saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+    }catch(e){}
+  })();
+</script>
 <div class="app">
   <div class="topbar">
     <div class="brand"><h1 class="display">Alex 360</h1><div class="tag">Vida, metas y finanzas en un solo lugar</div></div>
     <div class="row" style="gap:10px; align-items:center;">
+      <button class="btn small" id="themeToggleBtn" title="Cambiar entre modo claro y oscuro">🌙</button>
       <button class="btn small" id="exportBtnTop" title="Exportar todos tus datos a Excel">⬇ Exportar</button>
       <div id="connBadge" class="conn"><span class="dot"></span><span>Conectando…</span></div>
     </div>
@@ -777,6 +787,27 @@ document.getElementById('tabs').addEventListener('click', e=>{
 });
 const exportBtnTop=document.getElementById('exportBtnTop');
 if(exportBtnTop) exportBtnTop.addEventListener('click', ()=>exportAllData(exportBtnTop));
+
+/* ================= TEMA CLARO/OSCURO ================= */
+function effectiveTheme(){
+  const saved=localStorage.getItem('alex360_theme');
+  if(saved==='light'||saved==='dark') return saved;
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark':'light';
+}
+function updateThemeBtn(){
+  const btn=document.getElementById('themeToggleBtn'); if(!btn) return;
+  const eff=effectiveTheme();
+  btn.textContent = eff==='dark' ? '☀️' : '🌙';
+  btn.title = eff==='dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+}
+const themeToggleBtn=document.getElementById('themeToggleBtn');
+if(themeToggleBtn) themeToggleBtn.addEventListener('click', ()=>{
+  const next = effectiveTheme()==='dark' ? 'light' : 'dark';
+  localStorage.setItem('alex360_theme', next);
+  document.documentElement.setAttribute('data-theme', next);
+  updateThemeBtn();
+});
+updateThemeBtn();
 
 /* ================= KPIs ================= */
 function renderKpis(){
